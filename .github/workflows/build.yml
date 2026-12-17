@@ -154,6 +154,7 @@ jobs:
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
               <uses-permission android:name="android.permission.VIBRATE" />
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
               <application
                   android:allowBackup="true"
                   android:icon="@mipmap/ic_launcher"
@@ -173,6 +174,7 @@ jobs:
                       </intent-filter>
                   </activity>
                   <receiver android:name=".ReminderReceiver" android:exported="false" />
+                  <receiver android:name=".AutoBackupReceiver" android:exported="false" />
               </application>
           </manifest>
           EOF
@@ -214,6 +216,26 @@ jobs:
                    .setContentIntent(pi)
                    .setAutoCancel(true);
                   nm.notify(300, b.build());
+              }
+          }
+          EOF
+
+          cat > app/src/main/java/ir/hamrahnoor/qada/AutoBackupReceiver.java << 'EOF'
+          package ir.hamrahnoor.qada;
+
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+
+          public class AutoBackupReceiver extends BroadcastReceiver {
+              @Override
+              public void onReceive(Context context, Intent intent) {
+                  Intent i = new Intent(context, MainActivity.class);
+                  i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                  i.putExtra("runAutoBackup", true);
+                  try {
+                      context.startActivity(i);
+                  } catch (Exception e) {}
               }
           }
           EOF
@@ -303,8 +325,13 @@ jobs:
                           runOnUiThread(() -> scheduleNativeReminder(time, enabled));
                       }
                       @JavascriptInterface
+                      public void scheduleAutoBackup(String time, boolean enabled) {
+                          runOnUiThread(() -> scheduleAutoBackupNative(time, enabled));
+                      }
+                      @JavascriptInterface
                       public void saveBackupFile(String filename, String content) {
                           try {
+                              deleteFileIfExists(filename);
                               ContentValues values = new ContentValues();
                               values.put(MediaStore.MediaColumns.DISPLAY_NAME, filename);
                               values.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
@@ -313,9 +340,9 @@ jobs:
                               OutputStream os = getContentResolver().openOutputStream(uri);
                               os.write(content.getBytes(StandardCharsets.UTF_8));
                               os.close();
-                              runOnUiThread(() -> Toast.makeText(MainActivity.this, "فایل پشتیبان در پوشه دانلود ذخیره شد", Toast.LENGTH_LONG).show());
+                              runOnUiThread(() -> Toast.makeText(MainActivity.this, "فایل پشتیبان ذخیره شد", Toast.LENGTH_SHORT).show());
                           } catch (Exception e) {
-                              runOnUiThread(() -> Toast.makeText(MainActivity.this, "خطا در ذخیره فایل پشتیبان", Toast.LENGTH_LONG).show());
+                              runOnUiThread(() -> Toast.makeText(MainActivity.this, "خطا در ذخیره فایل پشتیبان", Toast.LENGTH_SHORT).show());
                           }
                       }
                   }, "AndroidBridge");
@@ -352,6 +379,10 @@ jobs:
                                       setContentView(root);
                                   }
                               }, 1200);
+                          }
+                          if (getIntent() != null && getIntent().getBooleanExtra("runAutoBackup", false)) {
+                              getIntent().removeExtra("runAutoBackup");
+                              new Handler().postDelayed(() -> runAutoBackupOnPage(view), 1500);
                           }
                       }
                   });
@@ -394,20 +425,64 @@ jobs:
                   webView.loadUrl("file:///android_asset/index.html");
               }
 
+              private void deleteFileIfExists(String filename) {
+                  try {
+                      Uri uri = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+                      String[] projection = new String[]{ MediaStore.MediaColumns._ID };
+                      String selection = MediaStore.MediaColumns.DISPLAY_NAME + "=?";
+                      String[] selectionArgs = new String[]{ filename };
+                      android.database.Cursor c = getContentResolver().query(uri, projection, selection, selectionArgs, null);
+                      if (c != null) {
+                          while (c.moveToNext()) {
+                              long id = c.getLong(0);
+                              Uri delUri = Uri.withAppendedPath(MediaStore.Downloads.EXTERNAL_CONTENT_URI, String.valueOf(id));
+                              getContentResolver().delete(delUri, null, null);
+                          }
+                          c.close();
+                      }
+                  } catch (Exception e) {}
+              }
+
               private void injectHelpers(WebView view) {
                   String js = "(function(){" +
                       "if(!window.Notification){window.Notification=function(t,o){AndroidBridge.notifyNow(t,(o&&o.body)||'');return{close:function(){}};};window.Notification.permission='granted';window.Notification.requestPermission=function(cb){if(cb)cb('granted');return Promise.resolve('granted');};}" +
                       "else{try{window.Notification=function(t,o){AndroidBridge.notifyNow(t,(o&&o.body)||'');return{close:function(){}};};window.Notification.permission='granted';window.Notification.requestPermission=function(cb){if(cb)cb('granted');return Promise.resolve('granted');};}catch(e){}}" +
                       "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(a&&a.href&&a.href.indexOf('blob:')===0){e.preventDefault();fetch(a.href).then(function(r){return r.text();}).then(function(t){if(window.AndroidBridge&&AndroidBridge.saveBackupFile){AndroidBridge.saveBackupFile(a.getAttribute('download')||'hamrah-qada-backup.json',t);}});}},true);" +
-                      "setTimeout(function(){try{var raw=localStorage.getItem('hamrah-qada-v9');if(raw){var p=JSON.parse(raw);if(p&&p.profile&&AndroidBridge&&AndroidBridge.scheduleReminder){AndroidBridge.scheduleReminder(p.profile.reminderTime||'18:00', !!p.profile.reminderEnabled);}}}catch(e){}},800);" +
+                      "window.runAutoBackupFromNative=function(){try{var raw=localStorage.getItem('hamrah-qada-v9');if(raw&&window.AndroidBridge&&AndroidBridge.saveBackupFile){AndroidBridge.saveBackupFile('hamrah-qada-auto-backup.json',raw);}}catch(e){}};" +
+                      "setTimeout(function(){try{var raw=localStorage.getItem('hamrah-qada-v9');if(raw){var p=JSON.parse(raw);if(p&&p.profile&&AndroidBridge&&AndroidBridge.scheduleReminder){AndroidBridge.scheduleReminder(p.profile.reminderTime||'18:00', !!p.profile.reminderEnabled);}if(p&&p.settings&&AndroidBridge&&AndroidBridge.scheduleAutoBackup){AndroidBridge.scheduleAutoBackup(p.settings.autoBackupTime||'00:00', !!p.settings.autoBackupEnabled);}}}catch(e){}},800);" +
                       "})();";
                   view.evaluateJavascript(js, null);
+              }
+
+              private void runAutoBackupOnPage(WebView view) {
+                  view.evaluateJavascript("(function(){ if(window.runAutoBackupFromNative) window.runAutoBackupFromNative(); })();", null);
               }
 
               private void scheduleNativeReminder(String time, boolean enabled) {
                   AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
                   Intent i = new Intent(this, ReminderReceiver.class);
                   PendingIntent pi = PendingIntent.getBroadcast(this, 100, i,
+                      Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT);
+                  am.cancel(pi);
+                  if (!enabled || time == null || !time.contains(":")) return;
+                  String[] parts = time.split(":");
+                  int hh, mm;
+                  try { hh = Integer.parseInt(parts[0]); mm = Integer.parseInt(parts[1]); } catch (Exception e) { return; }
+                  Calendar cal = Calendar.getInstance();
+                  cal.set(Calendar.HOUR_OF_DAY, hh);
+                  cal.set(Calendar.MINUTE, mm);
+                  cal.set(Calendar.SECOND, 0);
+                  cal.set(Calendar.MILLISECOND, 0);
+                  if (cal.getTimeInMillis() <= System.currentTimeMillis()) {
+                      cal.add(Calendar.DAY_OF_MONTH, 1);
+                  }
+                  am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+              }
+
+              private void scheduleAutoBackupNative(String time, boolean enabled) {
+                  AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+                  Intent i = new Intent(this, AutoBackupReceiver.class);
+                  PendingIntent pi = PendingIntent.getBroadcast(this, 101, i,
                       Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT);
                   am.cancel(pi);
                   if (!enabled || time == null || !time.contains(":")) return;

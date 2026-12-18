@@ -143,10 +143,14 @@ jobs:
           </resources>
           EOF
 
-          cat > app/src/main/res/drawable/splash_bg.xml << 'EOF'
+                    cat > app/src/main/res/drawable/splash_bg.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-              <item android:drawable="#0a0f1c"/>
+              <item>
+                  <shape android:shape="rectangle">
+                      <solid android:color="#0a0f1c"/>
+                  </shape>
+              </item>
           </layer-list>
           EOF
 

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>همراه قضا</title>
 <style>
+@font-face{font-family:'Vazirmatn';src:url('Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('Vazirmatn-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
 :root{--bg:#f0f4f8;--card:#fff;--text:#0f172a;--muted:#64748b;--primary:#0ea5e9;--primary-dark:#0284c7;--primary-light:#e0f2fe;--success:#10b981;--success-light:#dcfce7;--success-dark:#059669;--warning:#f59e0b;--warning-light:#fef3c7;--warning-dark:#d97706;--danger:#ef4444;--danger-light:#fee2e2;--border:#e2e8f0;--radius:20px;--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 14px rgba(0,0,0,.08);--shadow-lg:0 10px 25px -5px rgba(14,165,233,.25);--font:"Vazirmatn","Segoe UI",Tahoma,sans-serif}
 [data-theme="dark"]{--bg:#0b1220;--card:#162032;--text:#f8fafc;--muted:#94a3b8;--primary:#38bdf8;--primary-dark:#0ea5e9;--primary-light:#0c4a6e;--success:#34d399;--success-light:#064e3b;--success-dark:#10b981;--warning:#fbbf24;--warning-light:#78350f;--warning-dark:#f59e0b;--danger:#f87171;--danger-light:#7f1d1d;--border:#26334a;--shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 14px rgba(0,0,0,.4);--shadow-lg:0 10px 25px -5px rgba(0,0,0,.6)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -157,6 +159,27 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 .auto-backup-box{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:6px}
 .auto-backup-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .auto-backup-toggle input[type="checkbox"]{width:22px;height:22px;cursor:pointer}
+
+.day-greeting{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 16px;border-radius:14px;margin-bottom:14px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:var(--shadow-md)}
+.welcome-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9998;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.welcome-overlay.show{opacity:1;pointer-events:auto}
+.welcome-box{background:var(--card);border-radius:24px;padding:28px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);border:1px solid var(--border);transform:translateY(20px);transition:transform .3s}
+.welcome-overlay.show .welcome-box{transform:translateY(0)}
+.welcome-emoji{font-size:52px;margin-bottom:14px}
+.welcome-text{font-size:16px;font-weight:700;color:var(--text);line-height:1.9;margin-bottom:22px}
+.welcome-btn{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:14px 28px;border-radius:14px;border:none;font-family:var(--font);font-size:16px;font-weight:800;cursor:pointer;width:100%;box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .welcome-btn{background:linear-gradient(135deg,#38bdf8,#0ea5e9)}
+.welcome-btn:active{transform:scale(.96)}
+
+.salawat-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:13px 20px;border-radius:14px;border:none;font-family:var(--font);font-size:14.5px;font-weight:800;cursor:pointer;width:100%;margin-top:12px;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;gap:8px}
+.salawat-btn:active{transform:scale(.97)}
+.salawat-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:9997;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.salawat-overlay.show{opacity:1;pointer-events:auto}
+.salawat-box{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-radius:24px;padding:30px 24px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.salawat-arabic{font-size:18px;font-weight:700;line-height:2.2;margin-bottom:16px}
+.salawat-counter{font-size:48px;font-weight:900;margin:16px 0;text-shadow:0 4px 12px rgba(0,0,0,.3)}
+.salawat-step{font-size:14px;opacity:.9;margin-bottom:12px}
+.salawat-close{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 24px;border-radius:12px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;margin-top:12px}
 </style>
 </head>
 <body>
@@ -238,7 +261,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
     <p style="color:var(--text);margin-bottom:12px">ما باور داریم که گذشته، عدد نیست؛ مسیر است. و هر کسی، در هر نقطه‌ای از این مسیر ایستاده باشد، شایستهٔ همراهی است — نه سرزنش.</p>
     <p style="color:var(--text);margin-bottom:12px">برنامه هیچ‌گاه از طرف خود فتوا نمی‌دهد و در هر موضوع فقهی، شما را به سایت رسمی مرجع تقلیدتان ارجاع می‌دهد.</p>
     <div class="alert-info" style="margin-top:16px">📩 <b>نظر شما، مسیر ما را روشن می‌کند:</b><br>اگر ایده‌ای برای بهتر شدن برنامه داری یا جایی از آن اذیتت کرد، برای ما بنویس تا در نسخه‌های بعدی اعمال کنیم.</div>
-    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۹.۳ — ساخته شده برای آرامش شما ❤️</p>
+    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۹.۵ — ساخته شده برای آرامش شما ❤️</p>
   </div>
 </div>
 
@@ -284,6 +307,23 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
   </div>
 </div>
 
+<div id="welcomeOverlay" class="welcome-overlay">
+  <div class="welcome-box">
+    <div class="welcome-emoji" id="welcomeEmoji">🌱</div>
+    <div class="welcome-text" id="welcomeText"></div>
+    <button class="welcome-btn" onclick="closeWelcome()">بزن بریم!</button>
+  </div>
+</div>
+
+<div id="salawatOverlay" class="salawat-overlay">
+  <div class="salawat-box">
+    <div class="salawat-arabic">اللهم صل علی محمد و آل محمد و عجل فرجهم</div>
+    <div class="salawat-counter" id="salawatCounter">۳</div>
+    <div class="salawat-step" id="salawatStep">صلوات اول</div>
+    <button class="salawat-close" id="salawatBtn" onclick="nextSalawat()">صلوات بعدی</button>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -314,6 +354,19 @@ const MARJAS = [
 
 const MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 const DAYS_IN_MONTH = [31,31,31,31,31,31,30,30,30,30,30,29];
+
+const WELCOME_MESSAGES = [
+  'سلام رفیق! خوشحالم که جا نزدی. 🌱',
+  'خوش اومدی! امروز هم یه فرصت تازه‌ست.',
+  'سلام! دلمون برات تنگ شده بود.',
+  'رسیدی! همین که برگشتی، قدم بزرگیه.',
+  'سلام رفیق! آماده‌ای امروز رو با قدرت شروع کنیم؟',
+  'خوش اومدی! یادت باشه، امروز هم یه فرصته که بیشتر به خدا نزدیک بشی.',
+  'سلام! آماده‌ای برای یه روز تازه؟',
+  'بهت افتخار می‌کنیم که هنوز داری ادامه میدی. 🚀',
+  'سلام رفیق! امروز هم در کنارت هستیم.',
+  'خوش اومدی! یه نفس عمیق بکش، آماده‌ای برای امروز؟'
+];
 
 const KAFFARA_TEXT = `
   <div style="font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:700">لازم است بدانید:</div>
@@ -478,9 +531,7 @@ function jdnToGregorianISO(jdn){
   return d.getUTCFullYear() + '-' + String(d.getUTCMonth()+1).padStart(2,'0') + '-' + String(d.getUTCDate()).padStart(2,'0');
 }
 
-function jdnToDisplayDate(jdn){
-  return new Date(jdn * 86400000 + 43200000);
-}
+function jdnToDisplayDate(jdn){ return new Date(jdn * 86400000 + 43200000); }
 
 function formatShamsiDayMonth(dateObj){
   const wd = new Intl.DateTimeFormat('fa-IR', {weekday:'long', timeZone:'UTC'}).format(dateObj);
@@ -494,10 +545,7 @@ function daysBetweenShamsi(y1,m1,d1, y2,m2,d2){
 
 function formatDurationDays(days){
   if(days < 30) return `${fmt(days)} روز`;
-  if(days < 365){
-    const months = Math.round(days / 30);
-    return `حدود ${fmt(months)} ماه`;
-  }
+  if(days < 365){ const months = Math.round(days / 30); return `حدود ${fmt(months)} ماه`; }
   const years = Math.floor(days / 365.24);
   const remDays = Math.round(days - years * 365.24);
   const months = Math.round(remDays / 30);
@@ -508,22 +556,19 @@ function formatDurationDays(days){
 let toastTimer;
 function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600); }
 
+function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
+function playSound(name){ try{ const a = new Audio(name + '.mp3'); a.volume = 0.6; a.play().catch(()=>{}); }catch(e){} }
+
 window.showInfo = (title, html) => { $('#infoTitle').textContent = title; $('#infoContent').innerHTML = html; $('#infoModal').classList.add('show'); };
 window.closeInfo = () => $('#infoModal').classList.remove('show');
 
 window.showBackupInfo = () => {
   showInfo('پشتیبان‌گیری چیست؟', `
-    <p style="color:var(--text); line-height:1.9;">
-      اطلاعات برنامه فقط روی همین گوشی ذخیره می‌شود؛ بنابراین اگر برنامه را حذف کنید یا حافظهٔ گوشی پاک شود، همهٔ اطلاعات از بین می‌رود.
-    </p>
+    <p style="color:var(--text); line-height:1.9;">اطلاعات برنامه فقط روی همین گوشی ذخیره می‌شود؛ بنابراین اگر برنامه را حذف کنید یا حافظهٔ گوشی پاک شود، همهٔ اطلاعات از بین می‌رود.</p>
     <h4 style="margin:14px 0 6px;color:var(--primary);">پشتیبان‌گیری دستی</h4>
-    <p style="color:var(--text); line-height:1.9;">
-      روی «ذخیره و انتقال اطلاعات» بزنید؛ فایل <b>json</b> در پوشهٔ <b>Download</b> ذخیره می‌شود. برای بازیابی، روی «بازیابی اطلاعات» بزنید و همان فایل را انتخاب کنید.
-    </p>
+    <p style="color:var(--text); line-height:1.9;">روی «ذخیره و انتقال اطلاعات» بزنید؛ فایل <b>json</b> در پوشهٔ <b>Download</b> ذخیره می‌شود. برای بازیابی، روی «بازیابی اطلاعات» بزنید و همان فایل را انتخاب کنید.</p>
     <h4 style="margin:14px 0 6px;color:var(--primary);">پشتیبان‌گیری خودکار روزانه</h4>
-    <p style="color:var(--text); line-height:1.9;">
-      اگر این گزینه را فعال کنید، هر شب در ساعت انتخابی (مثلاً ۰۰:۰۰) یک فایل پشتیبان جدید به‌طور خودکار در پوشهٔ Download ساخته می‌شود و فایل قبلی جایگزین می‌شود. حتی اگر برنامه بسته باشد این کار انجام می‌شود.
-    </p>
+    <p style="color:var(--text); line-height:1.9;">اگر این گزینه را فعال کنید، <b>هر شب ساعت ۰۰:۰۰ بامداد به‌طور کاملاً خودکار</b> یک فایل پشتیبان جدید در پوشهٔ Download ساخته می‌شود و فایل قبلی جایگزین می‌شود — حتی اگر برنامه بسته باشد.</p>
     <div class="alert-info" style="margin-top:12px;">💡 نام فایل پشتیبان خودکار: <b>hamrah-qada-auto-backup.json</b></div>
   `);
 };
@@ -581,9 +626,7 @@ window.confirmModal = () => {
     const res = modalCallback(val);
     if(res === false) return;
   }
-  if(modalSeq === seqBefore){
-    window.closeModal();
-  }
+  if(modalSeq === seqBefore){ window.closeModal(); }
 };
 
 function freshState(){
@@ -603,10 +646,14 @@ function freshState(){
     dailyHistory: {},
     settings: {
       theme: 'light', pin: null, secretKey: null,
-      autoBackupEnabled: false, autoBackupTime: '00:00'
+      autoBackupEnabled: false
     },
     currentMotiv: null,
-    lastOpenDate: null
+    lastOpenDate: null,
+    lastWelcomeDate: null,
+    lastSalawatDate: null,
+    firstPrayerCelebrated: false,
+    salawatCount: 0
   };
 }
 let state = freshState();
@@ -643,6 +690,10 @@ function load(){
     if(p.settings) Object.assign(state.settings, p.settings);
     if(p.currentMotiv) state.currentMotiv = p.currentMotiv;
     if(p.lastOpenDate) state.lastOpenDate = p.lastOpenDate;
+    if(p.lastWelcomeDate) state.lastWelcomeDate = p.lastWelcomeDate;
+    if(p.lastSalawatDate) state.lastSalawatDate = p.lastSalawatDate;
+    if(p.firstPrayerCelebrated) state.firstPrayerCelebrated = p.firstPrayerCelebrated;
+    if(p.salawatCount) state.salawatCount = p.salawatCount;
     state.onboarded = !!p.onboarded;
     return state.onboarded;
   }catch(e){ return false; }
@@ -687,6 +738,7 @@ window.unlockApp = () => {
     $('#pinInput').value = ''; $('#pinError').textContent = '';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     showScreen('appScreen');
+    setTimeout(showDailyWelcomeIfNeeded, 400);
   } else {
     $('#pinError').textContent = 'رمز عبور اشتباه است.';
     $('#pinInput').value = '';
@@ -746,7 +798,7 @@ window.managePin = () => {
                 const pin2 = toEn(val2).replace(/\D/g,'');
                 if(pin1 === pin2){
                   setTimeout(() => {
-                    showModal('کلیدواژه بازیابی', 'یک کلمه (حداکثر ۱۰ کاراکتر) برای بازیابی رمز تعیین کنید. توجه: فاصله‌های قبل یا بعد کلمه نیز جزو کلیدواژه محسوب می‌شوند:', {
+                    showModal('کلیدواژه بازیابی', 'یک کلمه (حداکثر ۱۰ کاراکتر) برای بازیابی رمز تعیین کنید:', {
                       isPrompt: true, maxlength: 10,
                       hint: '⚠️ فاصله‌ها هم جزو کلیدواژه هستند؛ دقیقاً همان‌طور که تایپ می‌کنید یادداشت کنید.',
                       onConfirm: (key) => {
@@ -774,10 +826,72 @@ function updateDrawerPin(){
   if(el) el.innerHTML = state.settings.pin ? '<span>🔐</span> تغییر رمز عبور' : '<span>🔐</span> تنظیم رمز عبور';
 }
 
-window.addEventListener('beforeunload', e => {
-  if(!state.onboarded && obStep > 0) saveOb();
-});
+window.addEventListener('beforeunload', e => { if(!state.onboarded && obStep > 0) saveOb(); });
 
+/* ============ WELCOME + SALAWAT ============ */
+function showDailyWelcomeIfNeeded(){
+  const todayKey = todayISO();
+  if(state.lastWelcomeDate === todayKey) return;
+  state.lastWelcomeDate = todayKey;
+  save();
+  const msg = WELCOME_MESSAGES[Math.floor(Math.random() * WELCOME_MESSAGES.length)];
+  $('#welcomeText').textContent = msg;
+  $('#welcomeOverlay').classList.add('show');
+}
+window.closeWelcome = () => {
+  $('#welcomeOverlay').classList.remove('show');
+  vibrate(15);
+};
+
+let salawatCurrent = 3;
+let salawatRunning = false;
+window.openSalawat = () => {
+  if(salawatRunning) return;
+  salawatRunning = true;
+  salawatCurrent = 3;
+  $('#salawatCounter').textContent = toFa(salawatCurrent);
+  $('#salawatStep').textContent = 'صلوات اول';
+  $('#salawatBtn').textContent = 'صلوات بعدی';
+  $('#salawatOverlay').classList.add('show');
+  vibrate(20);
+};
+window.nextSalawat = () => {
+  if(!salawatRunning) return;
+  salawatCurrent--;
+  vibrate(20);
+  if(salawatCurrent <= 0){
+    $('#salawatCounter').textContent = '✓';
+    $('#salawatStep').textContent = 'صلواتت قبول درگاه حق 🌹';
+    $('#salawatBtn').textContent = 'بستن';
+    $('#salawatBtn').onclick = closeSalawat;
+    state.salawatCount = (state.salawatCount || 0) + 3;
+    state.lastSalawatDate = todayISO();
+    const h = ensureHistory(todayISO());
+    h.done.fasts = h.done.fasts || 0;
+    h.salawat = (h.salawat || 0) + 3;
+    save();
+  } else {
+    $('#salawatCounter').textContent = toFa(salawatCurrent);
+    $('#salawatStep').textContent = salawatCurrent === 2 ? 'صلوات دوم' : 'صلوات سوم';
+  }
+};
+window.closeSalawat = () => {
+  $('#salawatOverlay').classList.remove('show');
+  salawatRunning = false;
+  $('#salawatBtn').textContent = 'صلوات بعدی';
+  $('#salawatBtn').onclick = nextSalawat;
+  renderApp();
+};
+
+function getDayGreeting(){
+  const h = new Date().getHours();
+  if(h >= 6 && h < 12) return '☀️ صبحت بخیر! روزت رو با آرامش شروع کن.';
+  if(h >= 12 && h < 18) return '🌤 ظهرت بخیر! سهمیه‌ات رو یادت نره.';
+  if(h >= 18 && h < 24) return '🌙 شبت بخیر! امروز هر چقدر شد کافیه، فردا پر قدرت شروع می‌کنی.';
+  return '🌌 سحر بخیر!';
+}
+
+/* ============ ONBOARDING ============ */
 function renderOnboard(){
   const step = obSteps[obStep];
   const c = $('#onboardContent');
@@ -789,7 +903,7 @@ function renderOnboard(){
 
   if(step === 'welcome'){
     html += `<h2>به «همراه قضا» خوش آمدید</h2>
-      <p>این برنامه با تکیه بر اطلاعاتی که شما در اختیارش می‌گذارید، نمازها و روزه‌های قضای شما را محاسبه و پیگیری می‌کند. تمام محاسبات بر پایهٔ احکام مرجع تقلید شما انجام می‌شود و عدد نهایی همیشه قابل ویرایش است.</p>
+      <p>این برنامه با تکیه بر اطلاعاتی که شما در اختیارش می‌گذارید، نمازها و روزه‌های قضای شما را محاسبه و پیگیری می‌کند.</p>
       <button class="btn primary" onclick="nextOb()">شروع کنیم</button>`;
   }
   else if(step === 'gender'){
@@ -894,9 +1008,7 @@ window.updateDays = () => {
   const maxDays = DAYS_IN_MONTH[m-1];
   const finalD = Math.min(currentD, maxDays);
   dSelect.innerHTML = '';
-  for(let d=1; d<=maxDays; d++){
-    dSelect.innerHTML += `<option value="${d}" ${finalD===d?'selected':''}>${toFa(d)}</option>`;
-  }
+  for(let d=1; d<=maxDays; d++) dSelect.innerHTML += `<option value="${d}" ${finalD===d?'selected':''}>${toFa(d)}</option>`;
 };
 
 window.nextOb = () => {
@@ -937,8 +1049,7 @@ window.saveGoal = () => {
     const d = parseInt($('#goalDay').value);
     const t = getTodayShamsiParts();
     if(daysBetweenShamsi(t.y, t.m, t.d, y, m, d) <= 0){
-      toast('تاریخ هدف نمی‌تواند امروز یا قبل از امروز باشد');
-      return;
+      toast('تاریخ هدف نمی‌تواند امروز یا قبل از امروز باشد'); return;
     }
     obData.goalYear = String(y); obData.goalMonth = String(m); obData.goalDay = String(d);
   }
@@ -1026,11 +1137,9 @@ function computeDeadlinePlan(){
   const lightCount = daysLeft - heavyCount;
 
   let todayIsHeavy;
-  if(heavyCount === 0){
-    todayIsHeavy = false;
-  } else if(heavyCount === daysLeft){
-    todayIsHeavy = true;
-  } else {
+  if(heavyCount === 0) todayIsHeavy = false;
+  else if(heavyCount === daysLeft) todayIsHeavy = true;
+  else {
     const spreadCount = Math.min(heavyCount, lightCount);
     const spreadIsHeavy = heavyCount <= lightCount;
     const spacing = Math.max(1, Math.floor(daysLeft / (spreadCount + 1)));
@@ -1060,18 +1169,11 @@ function computeDeadlinePlan(){
   let idx = 0, safety = 0;
   while(leftover > 0 && safety < 500 && sorted.length > 0){
     const k = sorted[idx];
-    if(k && state.counts[k].rem > plan[k]){
-      plan[k]++; leftover--;
-    }
+    if(k && state.counts[k].rem > plan[k]){ plan[k]++; leftover--; }
     idx = (idx + 1) % sorted.length;
     safety++;
   }
-
-  return {
-    baseDaily, heavyCount, lightCount,
-    todayPlan: plan, todayTarget: targetToday,
-    daysLeft, totalPrayers
-  };
+  return { baseDaily, heavyCount, lightCount, todayPlan: plan, todayTarget: targetToday, daysLeft, totalPrayers };
 }
 
 function getDailyGoalPlan(){
@@ -1080,7 +1182,6 @@ function getDailyGoalPlan(){
   PRAYERS.forEach(p => totalRem += state.counts[p.key].rem);
   if(totalRem === 0 || dailyTarget <= 0) return null;
   const target = Math.min(dailyTarget, totalRem);
-
   const plan = {}; PRAYERS.forEach(p => plan[p.key] = 0);
   const exact = {};
   let sumFloor = 0;
@@ -1096,9 +1197,7 @@ function getDailyGoalPlan(){
   let idx = 0, safety = 0;
   while(leftover > 0 && safety < 500 && sorted.length > 0){
     const k = sorted[idx];
-    if(k && state.counts[k].rem > plan[k]){
-      plan[k]++; leftover--;
-    }
+    if(k && state.counts[k].rem > plan[k]){ plan[k]++; leftover--; }
     idx = (idx + 1) % sorted.length;
     safety++;
   }
@@ -1136,7 +1235,6 @@ function checkDeadlineAlerts(){
     const finishDateStr = `${toFa(f.d)} ${MONTHS[f.m-1]} ${toFa(f.y)}`;
     const daysSaved = r.daysLeft - r.totalPrayers;
     const distStr = formatDurationDays(daysSaved);
-
     showModal('🎯 نمازهایتان زودتر از هدف تمام می‌شود', `
       شما تاریخ هدف را <b>${goalDateStr}</b> گذاشته‌اید.<br>
       با <b>${fmt(r.totalPrayers)} نماز باقی‌مانده</b>، اگر روزی فقط <b>۱ نماز</b> بخوانید، نمازهایتان تا <b>${finishDateStr}</b> تمام می‌شود — حدود <b>${distStr}</b> زودتر از هدفی که انتخاب کرده‌اید.<br><br>
@@ -1235,8 +1333,10 @@ function renderApp(){
         <button class="icon-btn" onclick="toggleDrawer(true)">☰</button>
       </div>
     </div>
+    <div class="day-greeting">${getDayGreeting()}</div>
     ${motivHtml}
-    <div class="card">
+    <button class="salawat-btn" onclick="openSalawat()">🌹 سه صلوات برای تعجیل در فرج</button>
+    <div class="card" style="margin-top:18px">
       <h2 style="font-size:15px;margin-bottom:16px">آمار شما</h2>
       <div class="stats-grid-2x2">
         <div class="stat-box"><div class="stat-val">${fmt(pRem)}</div><div class="stat-lbl">نماز باقی</div></div>
@@ -1271,12 +1371,26 @@ window.handleAct = (key, act) => {
     item.rem++; addToHistory(todayKey, 'added', key, 1);
     state.profile.underNotified = false;
     state.profile.expiredNotified = false;
+    playSound('add');
+    vibrate(15);
     save(); renderApp();
   } else if(act === 'done'){
     if(item.rem <= 0){ toast('موردی برای انجام نمانده'); return; }
     item.rem--; item.done++;
     addToHistory(todayKey, 'done', key, 1);
     setQuotaIfNeeded(todayKey, getTodayPlan()?.target || 0);
+    playSound('done');
+    vibrate(20);
+    if(!state.firstPrayerCelebrated){
+      state.firstPrayerCelebrated = true;
+      save();
+      setTimeout(() => {
+        showModal('🌟 شروع مسیر', 'امروز شروع یه مسیره! اولین قدم رو برداشتی. 🌟', {
+          hideCancel: true, confirmText: 'بزن بریم!', confirmClass: 'success',
+          onConfirm: () => {}
+        });
+      }, 400);
+    }
     save(); renderApp();
   } else if(act === 'undo'){
     if(item.done <= 0){ toast('موردی برای لغو نیست'); return; }
@@ -1339,6 +1453,7 @@ window.openQuotaModal = () => {
         }
       });
       setQuotaIfNeeded(todayKey, todayPlanObj.target);
+      playSound('done'); vibrate(20);
       save(); renderApp();
       toast(`${fmt(totalEntered)} نماز با موفقیت ثبت شد`);
     }
@@ -1350,7 +1465,6 @@ function renderSettings(){
   const goalDesc = state.profile.goalType === 'daily' ? `روزی ${fmt(state.profile.goalDaily)} نماز` :
                    (state.profile.goalType === 'deadline' ? `تا ${toFa(state.profile.goalDay)} ${MONTHS[parseInt(state.profile.goalMonth)-1]||''} ${toFa(state.profile.goalYear)}` : 'غیرفعال');
   const autoBackupOn = state.settings.autoBackupEnabled ? 'checked' : '';
-  const autoBackupTime = state.settings.autoBackupTime || '00:00';
 
   $('#settingsContent').innerHTML = `
     <div class="settings-list">
@@ -1390,18 +1504,11 @@ function renderSettings(){
       <div class="auto-backup-toggle">
         <div>
           <div style="font-weight:800;font-size:14.5px;">فعال‌سازی پشتیبان‌گیری خودکار</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;">هر شب سر ساعت تعیین‌شده، فایل پشتیبان جدید ذخیره می‌شود.</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">هر شب ساعت <b>۰۰:۰۰ بامداد</b> به‌طور خودکار فایل پشتیبان جدید ذخیره می‌شود و فایل قبلی جایگزین می‌گردد.</div>
         </div>
         <input type="checkbox" id="autoBackupChk" ${autoBackupOn} onchange="toggleAutoBackup(this.checked)">
       </div>
-      <div id="autoBackupTimeWrap" style="margin-top:12px;${state.settings.autoBackupEnabled?'':'display:none'}">
-        <label style="margin-top:0">ساعت پشتیبان‌گیری
-          <input type="time" id="autoBackupTimeInp" value="${autoBackupTime}" style="text-align:center" onchange="setAutoBackupTime(this.value)">
-        </label>
-        <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">
-          فایل خودکار در پوشه <b>Download</b> با نام <b>hamrah-qada-auto-backup.json</b> ذخیره می‌شود و فایل قبلی جایگزین می‌شود.
-        </div>
-      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">فایل خودکار در پوشهٔ <b>Download</b> با نام <b>hamrah-qada-auto-backup.json</b> ذخیره می‌شود.</div>
     </div>
   `;
 }
@@ -1409,21 +1516,10 @@ function renderSettings(){
 window.toggleAutoBackup = (enabled) => {
   state.settings.autoBackupEnabled = enabled;
   save();
-  const wrap = $('#autoBackupTimeWrap');
-  if(wrap) wrap.style.display = enabled ? 'block' : 'none';
   if(window.AndroidBridge && AndroidBridge.scheduleAutoBackup){
-    AndroidBridge.scheduleAutoBackup(state.settings.autoBackupTime || '00:00', enabled);
+    AndroidBridge.scheduleAutoBackup('00:00', enabled);
   }
-  toast(enabled ? 'پشتیبان‌گیری خودکار فعال شد' : 'پشتیبان‌گیری خودکار غیرفعال شد');
-};
-
-window.setAutoBackupTime = (val) => {
-  state.settings.autoBackupTime = val || '00:00';
-  save();
-  if(state.settings.autoBackupEnabled && window.AndroidBridge && AndroidBridge.scheduleAutoBackup){
-    AndroidBridge.scheduleAutoBackup(state.settings.autoBackupTime, true);
-  }
-  toast('ساعت پشتیبان‌گیری ذخیره شد');
+  toast(enabled ? 'پشتیبان‌گیری خودکار فعال شد (هر شب ۰۰:۰۰ بامداد)' : 'پشتیبان‌گیری خودکار غیرفعال شد');
 };
 
 function renderEditCounts(){
@@ -1663,7 +1759,7 @@ function renderHistory(){
     const hasDone = h && h.done && Object.values(h.done).some(v => v > 0);
     const hasAdded = h && h.added && Object.values(h.added).some(v => v > 0);
     if(histShowEmpty) return true;
-    return hasDone || hasAdded;
+    return hasDone || hasAdded || (h && h.salawat > 0);
   });
 
   filtered.sort((a,b) => b.d - a.d);
@@ -1686,13 +1782,9 @@ function renderHistory(){
     const d1 = new Date(sortedIsos[i-1] + 'T12:00:00');
     const d2 = new Date(sortedIsos[i] + 'T12:00:00');
     const diff = Math.round((d2 - d1) / 86400000);
-    if(diff === 1){ run++; }
-    else { run = 1; }
+    if(diff === 1){ run++; } else { run = 1; }
     if(run >= 7){
-      for(let j=0; j<7; j++){
-        const idx = i - j;
-        if(idx >= 0) streakIsos.add(sortedIsos[idx]);
-      }
+      for(let j=0; j<7; j++){ const idx = i - j; if(idx >= 0) streakIsos.add(sortedIsos[idx]); }
     }
   }
 
@@ -1710,8 +1802,9 @@ function renderHistory(){
       const h = state.dailyHistory[x.iso];
       const hasDone = h && h.done && Object.values(h.done).some(v => v > 0);
       const hasAdded = h && h.added && Object.values(h.added).some(v => v > 0);
+      const hasSalawat = h && h.salawat > 0;
 
-      if(!hasDone && !hasAdded){
+      if(!hasDone && !hasAdded && !hasSalawat){
         cardsHtml += `<div class="hist-day-card"><div class="hist-day-header"><div class="hist-day-date">${formatShamsiDayMonth(x.dateObj)}</div></div><div class="hist-empty-day">بدون ثبت</div></div>`;
         return;
       }
@@ -1731,10 +1824,9 @@ function renderHistory(){
       let doneHtml = '';
       if(hasDone){
         const items = [];
-        PRAYERS.forEach(p => {
-          if(h.done[p.key] > 0) items.push(`نماز ${p.name}: ${fmt(h.done[p.key])}`);
-        });
+        PRAYERS.forEach(p => { if(h.done[p.key] > 0) items.push(`نماز ${p.name}: ${fmt(h.done[p.key])}`); });
         if(h.done.fasts > 0) items.push(`روزه: ${fmt(h.done.fasts)}`);
+        if(hasSalawat) items.push(`🌹 صلوات: ${fmt(h.salawat)}`);
         const total = PRAYERS.reduce((s,p) => s + (h.done[p.key] || 0), 0) + (h.done.fasts || 0);
         doneHtml = `<div class="hist-done-box"><b>✓ خوانده‌شده (${fmt(total)} مورد):</b><br>${items.join(' • ')}</div>`;
       }
@@ -1742,22 +1834,14 @@ function renderHistory(){
       let addedHtml = '';
       if(hasAdded){
         const items = [];
-        PRAYERS.forEach(p => {
-          if(h.added[p.key] > 0) items.push(`نماز ${p.name}: +${fmt(h.added[p.key])}`);
-        });
+        PRAYERS.forEach(p => { if(h.added[p.key] > 0) items.push(`نماز ${p.name}: +${fmt(h.added[p.key])}`); });
         if(h.added.fasts > 0) items.push(`روزه: +${fmt(h.added.fasts)}`);
-        if(items.length){
-          addedHtml = `<div class="hist-added-box"><b>+ اضافه‌شده:</b><br>${items.join(' • ')}</div>`;
-        }
+        if(items.length){ addedHtml = `<div class="hist-added-box"><b>+ اضافه‌شده:</b><br>${items.join(' • ')}</div>`; }
       }
 
       cardsHtml += `<div class="hist-day-card">
-        <div class="hist-day-header">
-          <div class="hist-day-date">${formatShamsiDayMonth(x.dateObj)} ${badges}</div>
-        </div>
-        ${quotaStatus}
-        ${doneHtml}
-        ${addedHtml}
+        <div class="hist-day-header"><div class="hist-day-date">${formatShamsiDayMonth(x.dateObj)} ${badges}</div></div>
+        ${quotaStatus}${doneHtml}${addedHtml}
       </div>`;
     });
   }
@@ -1801,7 +1885,6 @@ window.histOpenPicker = () => {
   const lastY = todayP.y;
   let yearsOpts = '';
   for(let y = lastY; y >= firstY; y--) yearsOpts += `<option value="${y}">${toFa(y)}</option>`;
-
   let monthHtml = '';
   for(let m=1; m<=12; m++){
     let disabled = false;
@@ -1809,7 +1892,6 @@ window.histOpenPicker = () => {
     if(histYear === lastY && m > todayP.m) disabled = true;
     monthHtml += `<button class="month-cell ${histMonth===m?'selected':''}" ${disabled?'disabled':''} onclick="histPickMonth(${m})">${MONTHS[m-1]}</button>`;
   }
-
   showModal('انتخاب ماه', '', {
     isForm: true,
     formHtml: `<label>سال<div class="select-wrapper"><select id="histPickYear" onchange="histPickerYearChange(this.value)">${yearsOpts}</select></div></label>
@@ -1841,11 +1923,9 @@ window.histPickMonth = (m) => { histMonth = m; window.closeModal(); renderHistor
 function init(){
   document.documentElement.setAttribute('data-theme', 'light');
   updateDrawerPin();
-
   if(load()){
     document.documentElement.setAttribute('data-theme', state.settings.theme || 'light');
     updateDrawerPin();
-
     if(state.settings.pin){
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $('#lockScreen').classList.add('active');
@@ -1856,8 +1936,9 @@ function init(){
         save();
         setTimeout(checkDeadlineAlerts, 600);
       }
+      setTimeout(showDailyWelcomeIfNeeded, 800);
       if(window.AndroidBridge && AndroidBridge.scheduleAutoBackup){
-        AndroidBridge.scheduleAutoBackup(state.settings.autoBackupTime || '00:00', !!state.settings.autoBackupEnabled);
+        AndroidBridge.scheduleAutoBackup('00:00', !!state.settings.autoBackupEnabled);
       }
     }
   } else {

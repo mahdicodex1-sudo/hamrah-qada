@@ -45,8 +45,14 @@ jobs:
           mkdir -p app/src/main/assets
 
           cp hamrah-qada.html app/src/main/assets/index.html
+          cp splash.html app/src/main/assets/splash.html
+          cp add.mp3 app/src/main/assets/add.mp3
+          cp done.mp3 app/src/main/assets/done.mp3
+          if [ -f Vazirmatn-Bold.woff2 ]; then cp Vazirmatn-Bold.woff2 app/src/main/assets/; fi
+          if [ -f Vazirmatn-Black.woff2 ]; then cp Vazirmatn-Black.woff2 app/src/main/assets/; fi
 
           if [ -f icon.png ]; then
+            cp icon.png app/src/main/assets/icon.png
             cp icon.png app/src/main/res/drawable/splash_logo.png
             convert icon.png -resize 48x48 app/src/main/res/mipmap-mdpi/ic_launcher.png
             convert icon.png -resize 72x72 app/src/main/res/mipmap-hdpi/ic_launcher.png
@@ -140,10 +146,7 @@ jobs:
           cat > app/src/main/res/drawable/splash_bg.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-              <item android:drawable="#0b1220"/>
-              <item android:width="160dp" android:height="160dp" android:gravity="center">
-                  <bitmap android:src="@drawable/splash_logo" android:gravity="fill"/>
-              </item>
+              <item android:drawable="#0a0f1c"/>
           </layer-list>
           EOF
 
@@ -233,9 +236,7 @@ jobs:
                   Intent i = new Intent(context, MainActivity.class);
                   i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                   i.putExtra("runAutoBackup", true);
-                  try {
-                      context.startActivity(i);
-                  } catch (Exception e) {}
+                  try { context.startActivity(i); } catch (Exception e) {}
               }
           }
           EOF
@@ -252,6 +253,7 @@ jobs:
           import android.content.Intent;
           import android.content.pm.PackageManager;
           import android.graphics.Color;
+          import android.media.AudioManager;
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
@@ -292,7 +294,7 @@ jobs:
 
                   Window window = getWindow();
                   window.setStatusBarColor(Color.parseColor("#0ea5e9"));
-                  window.setNavigationBarColor(Color.parseColor("#ffffff"));
+                  window.setNavigationBarColor(Color.parseColor("#0a0f1c"));
 
                   root = new FrameLayout(this);
                   webView = new WebView(this);
@@ -309,6 +311,8 @@ jobs:
                   s.setMediaPlaybackRequiresUserGesture(false);
                   s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
                   s.setSupportMultipleWindows(true);
+                  s.setAllowFileAccessFromFileURLs(true);
+                  s.setAllowUniversalAccessFromFileURLs(true);
 
                   webView.addJavascriptInterface(new Object() {
                       @JavascriptInterface
@@ -371,14 +375,13 @@ jobs:
 
                       @Override
                       public void onPageFinished(WebView view, String url) {
+                          if (url.contains("splash.html")) {
+                              return;
+                          }
                           injectHelpers(view);
                           if (!contentShown) {
-                              new Handler().postDelayed(() -> {
-                                  if (!contentShown) {
-                                      contentShown = true;
-                                      setContentView(root);
-                                  }
-                              }, 1200);
+                              contentShown = true;
+                              setContentView(root);
                           }
                           if (getIntent() != null && getIntent().getBooleanExtra("runAutoBackup", false)) {
                               getIntent().removeExtra("runAutoBackup");
@@ -422,7 +425,10 @@ jobs:
                       }
                   });
 
-                  webView.loadUrl("file:///android_asset/index.html");
+                  webView.loadUrl("file:///android_asset/splash.html");
+                  new Handler().postDelayed(() -> {
+                      if (webView != null) webView.loadUrl("file:///android_asset/index.html");
+                  }, 5200);
               }
 
               private void deleteFileIfExists(String filename) {
@@ -449,7 +455,7 @@ jobs:
                       "else{try{window.Notification=function(t,o){AndroidBridge.notifyNow(t,(o&&o.body)||'');return{close:function(){}};};window.Notification.permission='granted';window.Notification.requestPermission=function(cb){if(cb)cb('granted');return Promise.resolve('granted');};}catch(e){}}" +
                       "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(a&&a.href&&a.href.indexOf('blob:')===0){e.preventDefault();fetch(a.href).then(function(r){return r.text();}).then(function(t){if(window.AndroidBridge&&AndroidBridge.saveBackupFile){AndroidBridge.saveBackupFile(a.getAttribute('download')||'hamrah-qada-backup.json',t);}});}},true);" +
                       "window.runAutoBackupFromNative=function(){try{var raw=localStorage.getItem('hamrah-qada-v9');if(raw&&window.AndroidBridge&&AndroidBridge.saveBackupFile){AndroidBridge.saveBackupFile('hamrah-qada-auto-backup.json',raw);}}catch(e){}};" +
-                      "setTimeout(function(){try{var raw=localStorage.getItem('hamrah-qada-v9');if(raw){var p=JSON.parse(raw);if(p&&p.profile&&AndroidBridge&&AndroidBridge.scheduleReminder){AndroidBridge.scheduleReminder(p.profile.reminderTime||'18:00', !!p.profile.reminderEnabled);}if(p&&p.settings&&AndroidBridge&&AndroidBridge.scheduleAutoBackup){AndroidBridge.scheduleAutoBackup(p.settings.autoBackupTime||'00:00', !!p.settings.autoBackupEnabled);}}}catch(e){}},800);" +
+                      "setTimeout(function(){try{var raw=localStorage.getItem('hamrah-qada-v9');if(raw){var p=JSON.parse(raw);if(p&&p.profile&&AndroidBridge&&AndroidBridge.scheduleReminder){AndroidBridge.scheduleReminder(p.profile.reminderTime||'18:00', !!p.profile.reminderEnabled);}if(p&&p.settings&&AndroidBridge&&AndroidBridge.scheduleAutoBackup){AndroidBridge.scheduleAutoBackup('00:00', !!p.settings.autoBackupEnabled);}}}catch(e){}},800);" +
                       "})();";
                   view.evaluateJavascript(js, null);
               }
@@ -485,13 +491,10 @@ jobs:
                   PendingIntent pi = PendingIntent.getBroadcast(this, 101, i,
                       Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT);
                   am.cancel(pi);
-                  if (!enabled || time == null || !time.contains(":")) return;
-                  String[] parts = time.split(":");
-                  int hh, mm;
-                  try { hh = Integer.parseInt(parts[0]); mm = Integer.parseInt(parts[1]); } catch (Exception e) { return; }
+                  if (!enabled) return;
                   Calendar cal = Calendar.getInstance();
-                  cal.set(Calendar.HOUR_OF_DAY, hh);
-                  cal.set(Calendar.MINUTE, mm);
+                  cal.set(Calendar.HOUR_OF_DAY, 0);
+                  cal.set(Calendar.MINUTE, 0);
                   cal.set(Calendar.SECOND, 0);
                   cal.set(Calendar.MILLISECOND, 0);
                   if (cal.getTimeInMillis() <= System.currentTimeMillis()) {

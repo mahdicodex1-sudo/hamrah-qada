@@ -187,10 +187,10 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 <div id="lockScreen" class="screen">
   <div class="lock-icon">🔒</div>
   <h2 style="margin-bottom:10px;font-weight:900">برنامه قفل است</h2>
-  <p style="margin-bottom:26px">برای ورود، رمز ۴ رقمی خود را وارد کنید.</p>
+  <p style="margin-bottom:26px" id="lockHint">برای ورود، رمز ۴ رقمی خود را وارد کنید.</p>
   <input type="password" inputmode="numeric" maxlength="4" id="pinInput" class="pin-input" placeholder="••••">
   <div id="pinError" style="color:var(--danger);font-size:13.5px;font-weight:700;margin-top:14px;height:22px"></div>
-  <button class="btn primary" style="width:220px;margin-top:16px" onclick="unlockApp()">ورود</button>
+  <button class="btn primary" style="width:220px;margin-top:16px" id="unlockBtn" onclick="unlockApp()">ورود</button>
   <div class="forgot-link" onclick="forgotPin()">رمز عبور را فراموش کرده‌اید؟</div>
 </div>
 
@@ -207,7 +207,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 
 <div id="settingsScreen" class="screen">
   <div class="app-header">
-    <button class="back-btn" onclick="showScreen('appScreen')"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1>تنظیمات</h1>
     <div style="width:46px"></div>
   </div>
@@ -216,7 +216,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 
 <div id="editCountsScreen" class="screen">
   <div class="app-header">
-    <button class="back-btn" onclick="showScreen('settingsScreen')"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1>تغییر تعداد</h1>
     <div style="width:46px"></div>
   </div>
@@ -225,7 +225,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 
 <div id="goalScreen" class="screen">
   <div class="app-header">
-    <button class="back-btn" onclick="showScreen('settingsScreen')"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1>هدف‌گذاری</h1>
     <div style="width:46px"></div>
   </div>
@@ -234,7 +234,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 
 <div id="rulesScreen" class="screen">
   <div class="app-header">
-    <button class="back-btn" onclick="showScreen('appScreen')"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1>راهنمای احکام</h1>
     <div style="width:46px"></div>
   </div>
@@ -243,7 +243,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 
 <div id="historyScreen" class="screen">
   <div class="app-header">
-    <button class="back-btn" onclick="showScreen('appScreen')"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1>📜 تاریخچه</h1>
     <div style="width:46px"></div>
   </div>
@@ -252,7 +252,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 
 <div id="aboutScreen" class="screen">
   <div class="app-header">
-    <button class="back-btn" onclick="showScreen('appScreen')"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1>درباره ما</h1>
     <div style="width:46px"></div>
   </div>
@@ -261,7 +261,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
     <p style="color:var(--text);margin-bottom:12px">ما باور داریم که گذشته، عدد نیست؛ مسیر است. و هر کسی، در هر نقطه‌ای از این مسیر ایستاده باشد، شایستهٔ همراهی است — نه سرزنش.</p>
     <p style="color:var(--text);margin-bottom:12px">برنامه هیچ‌گاه از طرف خود فتوا نمی‌دهد و در هر موضوع فقهی، شما را به سایت رسمی مرجع تقلیدتان ارجاع می‌دهد.</p>
     <div class="alert-info" style="margin-top:16px">📩 <b>نظر شما، مسیر ما را روشن می‌کند:</b><br>اگر ایده‌ای برای بهتر شدن برنامه داری یا جایی از آن اذیتت کرد، برای ما بنویس تا در نسخه‌های بعدی اعمال کنیم.</div>
-    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۹.۵ — ساخته شده برای آرامش شما ❤️</p>
+    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۹.۶ — ساخته شده برای آرامش شما ❤️</p>
   </div>
 </div>
 
@@ -341,15 +341,15 @@ const PRAYERS = [
 ];
 
 const MARJAS = [
-  {id:'khamenei', name:'آیت‌الله سیدعلی خامنه‌ای', note:'(شهید)', url:'https://farsi.khamenei.ir'},
-  {id:'sistani',  name:'آیت‌الله سیستانی', note:'', url:'https://www.sistani.org/persian/'},
-  {id:'makarem',  name:'آیت‌الله مکارم شیرازی', note:'', url:'https://makarem.ir'},
-  {id:'shobairi', name:'آیت‌الله شبیری زنجانی', note:'', url:'https://www.shobairi.ir'},
-  {id:'noori',    name:'آیت‌الله نوری همدانی', note:'', url:'https://www.noorihamedani.com'},
-  {id:'wahid',    name:'آیت‌الله وحید خراسانی', note:'(رحلت‌یافته)', url:'https://wahidkhorasani.com'},
-  {id:'javadi',   name:'آیت‌الله جوادی آملی', note:'', url:'https://javadi.esra.ir'},
-  {id:'saafi',    name:'آیت‌الله صافی گلپایگانی', note:'(رحلت‌یافته)', url:'https://saafi.com'},
-  {id:'none',     name:'مرجع من در این لیست نیست', note:'', url:''}
+  {id:'khamenei', name:'آیت‌الله سیدعلی خامنه‌ای', note:'(شهید)', url:'https://farsi.khamenei.ir', url2:'https://leader.ir', hasQa:true},
+  {id:'sistani',  name:'آیت‌الله سیستانی', note:'', url:'https://www.sistani.org/persian/', hasQa:false},
+  {id:'makarem',  name:'آیت‌الله مکارم شیرازی', note:'', url:'https://makarem.ir', hasQa:false},
+  {id:'shobairi', name:'آیت‌الله شبیری زنجانی', note:'', url:'https://www.zanjani.ir', hasQa:false},
+  {id:'noori',    name:'آیت‌الله نوری همدانی', note:'', url:'https://www.noorihamedani.com', hasQa:false},
+  {id:'wahid',    name:'آیت‌الله وحید خراسانی', note:'(رحلت‌یافته)', url:'https://wahidkhorasani.com', hasQa:false},
+  {id:'javadi',   name:'آیت‌الله جوادی آملی', note:'', url:'https://javadi.esra.ir', hasQa:false},
+  {id:'saafi',    name:'آیت‌الله صافی گلپایگانی', note:'(رحلت‌یافته)', url:'https://saafi.com', hasQa:false},
+  {id:'none',     name:'مرجع من در این لیست نیست', note:'', url:'', hasQa:false}
 ];
 
 const MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
@@ -559,21 +559,34 @@ function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add(
 function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
 function playSound(name){ try{ const a = new Audio(name + '.mp3'); a.volume = 0.6; a.play().catch(()=>{}); }catch(e){} }
 
+function openExternal(url){
+  try{
+    if(window.AndroidBridge && AndroidBridge.openExternalBrowser){
+      AndroidBridge.openExternalBrowser(url);
+    } else {
+      window.open(url, '_blank');
+    }
+  }catch(e){
+    try{ window.open(url, '_blank'); }catch(e2){}
+  }
+}
+
 window.showInfo = (title, html) => { $('#infoTitle').textContent = title; $('#infoContent').innerHTML = html; $('#infoModal').classList.add('show'); };
 window.closeInfo = () => $('#infoModal').classList.remove('show');
 
 window.showBackupInfo = () => {
   showInfo('پشتیبان‌گیری چیست؟', `
-    <p style="color:var(--text); line-height:1.9;">اطلاعات برنامه فقط روی همین گوشی ذخیره می‌شود؛ بنابراین اگر برنامه را حذف کنید یا حافظهٔ گوشی پاک شود، همهٔ اطلاعات از بین می‌رود.</p>
-    <h4 style="margin:14px 0 6px;color:var(--primary);">پشتیبان‌گیری دستی</h4>
-    <p style="color:var(--text); line-height:1.9;">روی «ذخیره و انتقال اطلاعات» بزنید؛ فایل <b>json</b> در پوشهٔ <b>Download</b> ذخیره می‌شود. برای بازیابی، روی «بازیابی اطلاعات» بزنید و همان فایل را انتخاب کنید.</p>
-    <h4 style="margin:14px 0 6px;color:var(--primary);">پشتیبان‌گیری خودکار روزانه</h4>
-    <p style="color:var(--text); line-height:1.9;">اگر این گزینه را فعال کنید، <b>هر شب ساعت ۰۰:۰۰ بامداد به‌طور کاملاً خودکار</b> یک فایل پشتیبان جدید در پوشهٔ Download ساخته می‌شود و فایل قبلی جایگزین می‌شود — حتی اگر برنامه بسته باشد.</p>
-    <div class="alert-info" style="margin-top:12px;">💡 نام فایل پشتیبان خودکار: <b>hamrah-qada-auto-backup.json</b></div>
+    <p style="color:var(--text); line-height:1.9;">شما با داشتن فایل پشتیبان می‌توانید به اطلاعات قبلی خود دست پیدا کنید. برای مثال:</p>
+    <p style="color:var(--text); line-height:1.9;">• اگر برنامه را حذف کنید، در صورتی که قبلاً پشتیبان‌گیری خودکار را فعال کرده یا پشتیبان‌گیری دستی انجام داده باشید، می‌توانید هر زمان که برنامه را دوباره نصب کردید به اطلاعات قبلی خود دست پیدا کنید.</p>
+    <p style="color:var(--text); line-height:1.9;">• اگر قصد تعویض موبایل خود را دارید، می‌توانید تنها با انتقال فایل پشتیبان به گوشی جدید خود، به اطلاعات قبلی خود در برنامهٔ گوشی جدید دست پیدا کنید.</p>
+    <div class="alert-info" style="margin-top:12px;">⚠️ <b>توجه:</b> اطلاعات برنامه و فایل پشتیبان فقط روی همین گوشی ذخیره می‌شود؛ بنابراین اگر حافظهٔ گوشی پاک شود، همهٔ اطلاعات از بین می‌رود.</div>
+    <div class="alert-info" style="margin-top:12px;">💡 نام فایل پشتیبان خودکار: <b>hamrah-qada-auto-backup.hqbackup</b><br>نام فایل پشتیبان دستی: <b>hamrah-qada-backup.hqbackup</b></div>
   `);
 };
 
+let currentScreen = 'appScreen';
 function showScreen(id){
+  currentScreen = id;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   $('#' + id).classList.add('active');
   if(id === 'appScreen') renderApp();
@@ -585,6 +598,20 @@ function showScreen(id){
   window.scrollTo(0, 0);
 }
 window.showScreen = showScreen;
+
+window.goBack = () => {
+  if(currentScreen !== 'appScreen') {
+    showScreen('appScreen');
+  }
+};
+
+window.handleBackPress = () => {
+  if(currentScreen !== 'appScreen') {
+    showScreen('appScreen');
+    return 'handled';
+  }
+  return 'exit';
+};
 
 window.toggleDrawer = (open) => {
   if(open){ $('#drawerOverlay').classList.add('show'); $('#drawerMenu').classList.add('show'); }
@@ -629,6 +656,7 @@ window.confirmModal = () => {
   if(modalSeq === seqBefore){ window.closeModal(); }
 };
 
+/* ============ STATE ============ */
 function freshState(){
   return {
     onboarded: false,
@@ -646,7 +674,10 @@ function freshState(){
     dailyHistory: {},
     settings: {
       theme: 'light', pin: null, secretKey: null,
-      autoBackupEnabled: false
+      autoBackupEnabled: false,
+      pinAttempts: 0,
+      lockoutUntil: 0,
+      lockoutLevel: 0
     },
     currentMotiv: null,
     lastOpenDate: null,
@@ -732,16 +763,68 @@ setInterval(() => {
   }
 }, 30000);
 
+/* ============ LOCKOUT + UNLOCK ============ */
+const LOCKOUT_DURATIONS = [
+  30*1000,      // 30s (اولین بار: 5 اشتباه)
+  60*1000,      // 1min (دومین بار: 5 اشتباه)
+  2*60*1000,    // 2min
+  3*60*1000,    // 3min
+  5*60*1000,    // 5min
+  10*60*1000,   // 10min
+  15*60*1000,   // 15min
+  30*60*1000,   // 30min
+  60*60*1000    // 1h
+];
+
+function updateLockoutUI(){
+  const now = Date.now();
+  if(state.settings.lockoutUntil && state.settings.lockoutUntil > now){
+    const remaining = Math.ceil((state.settings.lockoutUntil - now) / 1000);
+    const m = Math.floor(remaining / 60);
+    const s = remaining % 60;
+    $('#pinError').textContent = `تا ${toFa(m)} دقیقه و ${toFa(s)} ثانیه دیگر دوباره تلاش کنید`;
+    $('#pinInput').disabled = true;
+    $('#unlockBtn').disabled = true;
+  } else {
+    state.settings.lockoutUntil = 0;
+    $('#pinInput').disabled = false;
+    $('#unlockBtn').disabled = false;
+  }
+}
+
+setInterval(updateLockoutUI, 1000);
+
 window.unlockApp = () => {
+  const now = Date.now();
+  if(state.settings.lockoutUntil && state.settings.lockoutUntil > now) return;
   const entered = toEn($('#pinInput').value).replace(/\D/g,'');
   if(entered === state.settings.pin){
+    state.settings.pinAttempts = 0;
+    state.settings.lockoutLevel = 0;
+    state.settings.lockoutUntil = 0;
+    save();
     $('#pinInput').value = ''; $('#pinError').textContent = '';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     showScreen('appScreen');
     setTimeout(showDailyWelcomeIfNeeded, 400);
   } else {
-    $('#pinError').textContent = 'رمز عبور اشتباه است.';
-    $('#pinInput').value = '';
+    state.settings.pinAttempts = (state.settings.pinAttempts || 0) + 1;
+    let level = state.settings.lockoutLevel || 0;
+    let threshold = level === 0 ? 5 : 5;
+    if(level === 1) threshold = 5;
+    if(level >= 2) threshold = 1;
+    if(state.settings.pinAttempts >= threshold){
+      const duration = LOCKOUT_DURATIONS[Math.min(level, LOCKOUT_DURATIONS.length - 1)];
+      state.settings.lockoutUntil = Date.now() + duration;
+      state.settings.pinAttempts = 0;
+      state.settings.lockoutLevel = level + 1;
+      save();
+      updateLockoutUI();
+    } else {
+      save();
+      $('#pinError').textContent = 'رمز عبور اشتباه است.';
+      $('#pinInput').value = '';
+    }
   }
 };
 
@@ -759,13 +842,28 @@ window.forgotPin = () => {
         setTimeout(() => {
           showModal('تعیین رمز جدید', 'کلیدواژه صحیح است. رمز جدید ۴ رقمی را وارد کنید:', {
             isPrompt: true, isPassword: true, maxlength: 4,
-            onConfirm: (newPin) => {
-              const clean = toEn(newPin).replace(/\D/g,'');
-              if(clean.length === 4){
-                state.settings.pin = clean; save();
-                toast('رمز جدید تنظیم شد');
-                $('#lockScreen').classList.remove('active');
-                showScreen('appScreen');
+            onConfirm: (newPin1) => {
+              const clean1 = toEn(newPin1).replace(/\D/g,'');
+              if(clean1.length === 4){
+                setTimeout(() => {
+                  showModal('تکرار رمز جدید', 'لطفاً همان رمز جدید را دوباره وارد کنید:', {
+                    isPrompt: true, isPassword: true, maxlength: 4,
+                    onConfirm: (newPin2) => {
+                      const clean2 = toEn(newPin2).replace(/\D/g,'');
+                      if(clean1 === clean2){
+                        state.settings.pin = clean1;
+                        state.settings.pinAttempts = 0;
+                        state.settings.lockoutLevel = 0;
+                        state.settings.lockoutUntil = 0;
+                        save();
+                        toast('رمز جدید تنظیم شد');
+                        $('#lockScreen').classList.remove('active');
+                        showScreen('appScreen');
+                        setTimeout(showDailyWelcomeIfNeeded, 400);
+                      } else { toast('رمزها یکسان نیستند'); return false; }
+                    }
+                  });
+                }, 200);
               } else { toast('رمز باید دقیقاً ۴ رقم باشد'); return false; }
             }
           });
@@ -781,7 +879,13 @@ window.managePin = () => {
   if(state.settings.pin){
     showModal('حذف رمز عبور', 'آیا می‌خواهید رمز عبور و کلیدواژه را غیرفعال کنید؟', {
       onConfirm: () => {
-        state.settings.pin = null; state.settings.secretKey = null; save(); updateDrawerPin();
+        state.settings.pin = null;
+        state.settings.secretKey = null;
+        state.settings.pinAttempts = 0;
+        state.settings.lockoutLevel = 0;
+        state.settings.lockoutUntil = 0;
+        save();
+        updateDrawerPin();
         toast('رمز عبور غیرفعال شد');
       }
     });
@@ -805,7 +909,11 @@ window.managePin = () => {
                         if(key && key.length > 0 && key.length <= 10){
                           state.settings.pin = pin1;
                           state.settings.secretKey = key;
-                          save(); updateDrawerPin();
+                          state.settings.pinAttempts = 0;
+                          state.settings.lockoutLevel = 0;
+                          state.settings.lockoutUntil = 0;
+                          save();
+                          updateDrawerPin();
                           toast('رمز عبور و کلیدواژه با موفقیت فعال شد 🔐');
                         } else { toast('کلیدواژه باید بین ۱ تا ۱۰ کاراکتر باشد'); return false; }
                       }
@@ -852,6 +960,7 @@ window.openSalawat = () => {
   $('#salawatCounter').textContent = toFa(salawatCurrent);
   $('#salawatStep').textContent = 'صلوات اول';
   $('#salawatBtn').textContent = 'صلوات بعدی';
+  $('#salawatBtn').onclick = nextSalawat;
   $('#salawatOverlay').classList.add('show');
   vibrate(20);
 };
@@ -867,7 +976,6 @@ window.nextSalawat = () => {
     state.salawatCount = (state.salawatCount || 0) + 3;
     state.lastSalawatDate = todayISO();
     const h = ensureHistory(todayISO());
-    h.done.fasts = h.done.fasts || 0;
     h.salawat = (h.salawat || 0) + 3;
     save();
   } else {
@@ -1126,10 +1234,7 @@ function computeDeadlinePlan(){
     PRAYERS.forEach(p => { if(state.counts[p.key].rem > bestRem){ bestRem = state.counts[p.key].rem; bestKey = p.key; } });
     const plan = {}; PRAYERS.forEach(p => plan[p.key] = 0);
     if(bestKey) plan[bestKey] = 1;
-    return {
-      under: true, totalPrayers, daysLeft, finishParts,
-      todayPlan: plan, todayTarget: 1
-    };
+    return { under: true, totalPrayers, daysLeft, finishParts, todayPlan: plan, todayTarget: 1 };
   }
 
   const baseDaily = Math.floor(totalPrayers / daysLeft);
@@ -1488,9 +1593,8 @@ function renderSettings(){
         <div><div class="settings-item-title">⬇️ ذخیره و انتقال اطلاعات</div><div class="settings-item-sub">دریافت فایل پشتیبان (ذخیره در پوشهٔ دانلود)</div></div>
         <span>‹</span>
       </div>
-      <div class="settings-item" onclick="$('#importFile').click()">
+      <div class="settings-item" onclick="promptImport()">
         <div><div class="settings-item-title">⬆️ بازیابی اطلاعات</div><div class="settings-item-sub">بارگذاری از فایل</div></div>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
         <span>‹</span>
       </div>
       <div class="settings-item" onclick="resetApp()">
@@ -1504,11 +1608,11 @@ function renderSettings(){
       <div class="auto-backup-toggle">
         <div>
           <div style="font-weight:800;font-size:14.5px;">فعال‌سازی پشتیبان‌گیری خودکار</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;">هر شب ساعت <b>۰۰:۰۰ بامداد</b> به‌طور خودکار فایل پشتیبان جدید ذخیره می‌شود و فایل قبلی جایگزین می‌گردد.</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">هر شب ساعت <b>۰۰:۰۰ بامداد</b> به‌طور خودکار، فایل پشتیبان به‌روز می‌شود.</div>
         </div>
         <input type="checkbox" id="autoBackupChk" ${autoBackupOn} onchange="toggleAutoBackup(this.checked)">
       </div>
-      <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">فایل خودکار در پوشهٔ <b>Download</b> با نام <b>hamrah-qada-auto-backup.json</b> ذخیره می‌شود.</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">فایل خودکار در پوشهٔ <b>Download</b> با نام <b>hamrah-qada-auto-backup.hqbackup</b> ذخیره می‌شود.</div>
     </div>
   `;
 }
@@ -1637,26 +1741,114 @@ window.showMarjaList = () => {
 
 window.setMarja = (id) => { state.profile.marja = id; save(); renderSettings(); toast('مرجع تغییر کرد'); };
 
+/* ============ BACKUP with encryption ============ */
+function encryptBackup(dataObj, password){
+  try{
+    const json = JSON.stringify(dataObj);
+    const enc = btoa(unescape(encodeURIComponent(json)));
+    const xor = enc.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (password.charCodeAt(i % password.length) % 128))).join('');
+    return 'HQENC:' + btoa(unescape(encodeURIComponent(xor)));
+  }catch(e){ return JSON.stringify(dataObj); }
+}
+
+function decryptBackup(rawStr, password){
+  try{
+    if(rawStr.startsWith('HQENC:')){
+      const b64 = rawStr.substring(6);
+      const xor = decodeURIComponent(escape(atob(b64)));
+      const enc = xor.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (password.charCodeAt(i % password.length) % 128))).join('');
+      const json = decodeURIComponent(escape(atob(enc)));
+      return JSON.parse(json);
+    }
+    return JSON.parse(rawStr);
+  }catch(e){ return null; }
+}
+
 window.exportData = () => {
-  const blob = new Blob([JSON.stringify(state)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'hamrah-qada-backup.json';
-  a.click();
-  toast('پشتیبان دانلود شد');
+  const dataToSave = JSON.parse(JSON.stringify(state));
+  if(state.settings.pin){
+    dataToSave._encrypted = true;
+    dataToSave._needPin = true;
+    const encStr = encryptBackup(dataToSave, state.settings.pin);
+    const blob = new Blob([encStr], {type:'application/octet-stream'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'hamrah-qada-backup.hqbackup';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast('پشتیبان رمزگذاری‌شده ذخیره شد');
+  } else {
+    const blob = new Blob([JSON.stringify(dataToSave)], {type:'application/octet-stream'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'hamrah-qada-backup.hqbackup';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast('پشتیبان دانلود شد');
+  }
 };
-window.importData = (e) => {
-  const f = e.target.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try{
-      const p = JSON.parse(r.result);
-      localStorage.setItem(KEY, JSON.stringify(p));
-      location.reload();
-    }catch(err){ toast('فایل نامعتبر است'); }
-  };
-  r.readAsText(f);
+
+window.promptImport = () => {
+  showModal('بازیابی اطلاعات', 'برای بازیابی اطلاعات باید به دنبال فایلی با نام <b>hamrah-qada-auto-backup.hqbackup</b> یا با نام <b>hamrah-qada-backup.hqbackup</b> باشید.', {
+    confirmText: 'انتخاب فایل',
+    onConfirm: () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.hqbackup,.json,application/json';
+      input.onchange = (e) => {
+        const f = e.target.files[0];
+        if(!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const raw = r.result;
+          const handleDecoded = (obj) => {
+            if(obj && obj._encrypted && obj._needPin){
+              showModal('رمز عبور فایل پشتیبان', 'این فایل رمزگذاری‌شده است. برای باز کردن، رمز عبور برنامهٔ قبلی را وارد کنید:', {
+                isPrompt: true, isPassword: true, maxlength: 4,
+                onConfirm: (pin) => {
+                  const pinStr = toEn(pin).replace(/\D/g,'');
+                  const dec = decryptBackup(raw, pinStr);
+                  if(dec){
+                    localStorage.setItem(KEY, JSON.stringify(dec));
+                    location.reload();
+                  } else {
+                    toast('رمز عبور اشتباه است');
+                    return false;
+                  }
+                }
+              });
+            } else {
+              localStorage.setItem(KEY, JSON.stringify(obj));
+              location.reload();
+            }
+          };
+          try {
+            const obj = JSON.parse(raw);
+            handleDecoded(obj);
+          } catch(e) {
+            showModal('رمز عبور فایل پشتیبان', 'برای باز کردن فایل، رمز عبور برنامهٔ قبلی را وارد کنید:', {
+              isPrompt: true, isPassword: true, maxlength: 4,
+              onConfirm: (pin) => {
+                const pinStr = toEn(pin).replace(/\D/g,'');
+                const dec = decryptBackup(raw, pinStr);
+                if(dec){
+                  localStorage.setItem(KEY, JSON.stringify(dec));
+                  location.reload();
+                } else {
+                  toast('رمز عبور اشتباه است یا فایل معتبر نیست');
+                  return false;
+                }
+              }
+            });
+          }
+        };
+        r.readAsText(f);
+      };
+      input.click();
+    }
+  });
 };
+
 window.resetApp = () => {
   showModal('پاک کردن اطلاعات', 'آیا مطمئنی می‌خواهی همه چیز پاک شود؟ این کار قابل بازگشت نیست.', {
     onConfirm: () => { resetEverything(); }
@@ -1677,30 +1869,40 @@ function resetEverything(){
   toast('همه اطلاعات پاک شد');
 }
 
+/* ============ RULES (updated) ============ */
 function renderRules(){
   const marja = MARJAS.find(m => m.id === state.profile.marja);
+  const isKhamenei = marja && marja.id === 'khamenei';
+  const refWord = isKhamenei ? 'پرسش و پاسخ' : 'رساله';
+  
   let links = '';
   if(marja && marja.url){
-    links = `<div class="settings-list" style="margin-top:16px">
-      <div class="settings-item" onclick="window.open('${marja.url}','_blank')"><div><div class="settings-item-title">🌐 سایت رسمی ${marja.name}</div></div><span>↗</span></div>
-      <div class="settings-item" onclick="window.open('${marja.url}','_blank')"><div><div class="settings-item-title">📖 احکام نماز قضا</div></div><span>↗</span></div>
-      <div class="settings-item" onclick="window.open('${marja.url}','_blank')"><div><div class="settings-item-title">📖 احکام روزه قضا</div></div><span>↗</span></div>
-    </div>`;
+    if(marja.url2){
+      links = `<div class="settings-list" style="margin-top:16px">
+        <div class="settings-item" onclick="openExternal('${marja.url}')"><div><div class="settings-item-title">🌐 سایت فارسی ${marja.name}</div></div><span>↗</span></div>
+        <div class="settings-item" onclick="openExternal('${marja.url2}')"><div><div class="settings-item-title">🌐 سایت بین‌المللی ${marja.name}</div></div><span>↗</span></div>
+      </div>`;
+    } else {
+      links = `<div class="settings-list" style="margin-top:16px">
+        <div class="settings-item" onclick="openExternal('${marja.url}')"><div><div class="settings-item-title">🌐 سایت رسمی ${marja.name}</div></div><span>↗</span></div>
+      </div>`;
+    }
   } else { links = `<p style="padding:16px;color:var(--muted)">مرجعی انتخاب نشده. از تنظیمات، مرجع خود را وارد کنید.</p>`; }
+  
   $('#rulesContent').innerHTML = `<div class="card">
     <h2 style="font-size:16px">راهنمای احکام</h2>
-    <p style="font-size:13px;color:var(--primary);font-weight:700">این برنامه ابزار محاسبه است، نه فتوا. برای حکم قطعی، به رساله مرجع خود مراجعه کنید.</p>
+    <p style="font-size:13px;color:var(--primary);font-weight:700">این برنامه ابزار محاسبه و پیگیری است. توصیه می‌شود حتماً برای احکام مورد نیاز، به <b>${refWord}</b> مرجع خود در سایت رسمی‌شان مراجعه فرمایید.</p>
     ${links}
     <h2 style="margin-top:24px;font-size:15px">موضوعات مهم</h2>
     <ul style="padding-right:20px;font-size:14px;line-height:2.2">
       <li>حکم نماز قضا در سفر</li>
       <li>حکم اغما و بیماری</li>
-      <li>حکم عادت ماهانه (برای بانوان)</li>
       <li>حکم روزه عمدی</li>
     </ul>
   </div>`;
 }
 
+/* ============ HISTORY ============ */
 let histYear = null;
 let histMonth = null;
 let histShowEmpty = false;
@@ -1929,6 +2131,7 @@ function init(){
     if(state.settings.pin){
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $('#lockScreen').classList.add('active');
+      updateLockoutUI();
     } else {
       showScreen('appScreen');
       if(state.lastOpenDate !== todayISO()){
@@ -1961,4 +2164,4 @@ init();
 })();
 </script>
 </body>
-  </html>
+</html>

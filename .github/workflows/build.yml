@@ -42,6 +42,7 @@ jobs:
           mkdir -p app/src/main/res/mipmap-xhdpi
           mkdir -p app/src/main/res/mipmap-xxhdpi
           mkdir -p app/src/main/res/mipmap-xxxhdpi
+          mkdir -p app/src/main/res/mipmap-anydpi-v26
           mkdir -p app/src/main/assets
 
           cp hamrah-qada.html app/src/main/assets/index.html
@@ -54,11 +55,23 @@ jobs:
           if [ -f icon.png ]; then
             cp icon.png app/src/main/assets/icon.png
             cp icon.png app/src/main/res/drawable/splash_logo.png
+
             convert icon.png -resize 48x48 app/src/main/res/mipmap-mdpi/ic_launcher.png
             convert icon.png -resize 72x72 app/src/main/res/mipmap-hdpi/ic_launcher.png
             convert icon.png -resize 96x96 app/src/main/res/mipmap-xhdpi/ic_launcher.png
             convert icon.png -resize 144x144 app/src/main/res/mipmap-xxhdpi/ic_launcher.png
             convert icon.png -resize 192x192 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+            echo '<?xml version="1.0" encoding="utf-8"?><shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#0a1f18"/></shape>' > app/src/main/res/drawable/ic_launcher_background.xml
+
+            for size in mdpi:108 hdpi:162 xhdpi:216 xxhdpi:324 xxxhdpi:432; do
+              folder="${size%%:*}"
+              total="${size##*:}"
+              safe=$(( total * 66 / 100 ))
+              convert icon.png -resize ${safe}x${safe} -gravity center -background none -extent ${total}x${total} app/src/main/res/mipmap-${folder}/ic_launcher_foreground.png
+            done
+
+            echo '<?xml version="1.0" encoding="utf-8"?><adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>' > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           else
             convert -size 512x512 gradient:#0e7490-#0b1220 app/src/main/res/drawable/splash_logo.png
             convert -size 48x48 xc:#0ea5e9 app/src/main/res/mipmap-mdpi/ic_launcher.png
@@ -143,16 +156,7 @@ jobs:
           </resources>
           EOF
 
-                    cat > app/src/main/res/drawable/splash_bg.xml << 'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-              <item>
-                  <shape android:shape="rectangle">
-                      <solid android:color="#0a0f1c"/>
-                  </shape>
-              </item>
-          </layer-list>
-          EOF
+          echo '<?xml version="1.0" encoding="utf-8"?><layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape android:shape="rectangle"><solid android:color="#0a0f1c"/></shape></item></layer-list>' > app/src/main/res/drawable/splash_bg.xml
 
           cat > app/src/main/AndroidManifest.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
@@ -257,7 +261,6 @@ jobs:
           import android.content.Intent;
           import android.content.pm.PackageManager;
           import android.graphics.Color;
-          import android.media.AudioManager;
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
@@ -284,7 +287,6 @@ jobs:
               private FrameLayout root;
               private ValueCallback<Uri[]> filePathCallback;
               private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
-              private boolean contentShown = false;
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -303,6 +305,7 @@ jobs:
                   root = new FrameLayout(this);
                   webView = new WebView(this);
                   root.addView(webView);
+                  setContentView(root);
 
                   WebSettings s = webView.getSettings();
                   s.setJavaScriptEnabled(true);
@@ -379,18 +382,7 @@ jobs:
 
                       @Override
                       public void onPageFinished(WebView view, String url) {
-                          if (url.contains("splash.html")) {
-                              return;
-                          }
                           injectHelpers(view);
-                          if (!contentShown) {
-                              contentShown = true;
-                              setContentView(root);
-                          }
-                          if (getIntent() != null && getIntent().getBooleanExtra("runAutoBackup", false)) {
-                              getIntent().removeExtra("runAutoBackup");
-                              new Handler().postDelayed(() -> runAutoBackupOnPage(view), 1500);
-                          }
                       }
                   });
 
@@ -429,10 +421,7 @@ jobs:
                       }
                   });
 
-                  webView.loadUrl("file:///android_asset/splash.html");
-                  new Handler().postDelayed(() -> {
-                      if (webView != null) webView.loadUrl("file:///android_asset/index.html");
-                  }, 5200);
+                  webView.loadUrl("file:///android_asset/index.html");
               }
 
               private void deleteFileIfExists(String filename) {
@@ -462,10 +451,6 @@ jobs:
                       "setTimeout(function(){try{var raw=localStorage.getItem('hamrah-qada-v9');if(raw){var p=JSON.parse(raw);if(p&&p.profile&&AndroidBridge&&AndroidBridge.scheduleReminder){AndroidBridge.scheduleReminder(p.profile.reminderTime||'18:00', !!p.profile.reminderEnabled);}if(p&&p.settings&&AndroidBridge&&AndroidBridge.scheduleAutoBackup){AndroidBridge.scheduleAutoBackup('00:00', !!p.settings.autoBackupEnabled);}}}catch(e){}},800);" +
                       "})();";
                   view.evaluateJavascript(js, null);
-              }
-
-              private void runAutoBackupOnPage(WebView view) {
-                  view.evaluateJavascript("(function(){ if(window.runAutoBackupFromNative) window.runAutoBackupFromNative(); })();", null);
               }
 
               private void scheduleNativeReminder(String time, boolean enabled) {

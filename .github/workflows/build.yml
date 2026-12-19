@@ -46,7 +46,6 @@ jobs:
           mkdir -p app/src/main/assets
 
           cp hamrah-qada.html app/src/main/assets/index.html
-          cp splash.html app/src/main/assets/splash.html
           cp add.mp3 app/src/main/assets/add.mp3
           cp done.mp3 app/src/main/assets/done.mp3
           if [ -f Vazirmatn-Bold.woff2 ]; then cp Vazirmatn-Bold.woff2 app/src/main/assets/; fi

@@ -180,9 +180,80 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 .salawat-counter{font-size:48px;font-weight:900;margin:16px 0;text-shadow:0 4px 12px rgba(0,0,0,.3)}
 .salawat-step{font-size:14px;opacity:.9;margin-bottom:12px}
 .salawat-close{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 24px;border-radius:12px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;margin-top:12px}
+
+/* Zekr */
+.zkr-today{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:18px;box-shadow:0 12px 30px rgba(245,158,11,.35);position:relative;overflow:hidden}
+.zkr-today::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 60%);pointer-events:none}
+.zkr-today-label{font-size:12px;font-weight:700;opacity:.9;margin-bottom:8px;letter-spacing:.5px}
+.zkr-today-text{font-size:22px;font-weight:900;line-height:2;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.zkr-today-count{font-size:13px;opacity:.9;margin-top:8px;font-weight:600}
+.zkr-today-btn{margin-top:16px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);color:#fff;padding:12px 24px;border-radius:14px;font-family:var(--font);font-size:15px;font-weight:800;cursor:pointer;width:100%;transition:background .2s}
+.zkr-today-btn:active{background:rgba(255,255,255,.4);transform:scale(.98)}
+.zkr-section-title{font-size:13.5px;font-weight:800;color:var(--muted);margin:22px 0 10px;letter-spacing:.3px}
+.zkr-list{display:grid;grid-template-columns:1fr;gap:10px}
+.zkr-item{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm)}
+.zkr-item:hover{border-color:var(--primary);background:var(--primary-light)}
+[data-theme="dark"] .zkr-item:hover{background:rgba(56,189,248,.15)}
+.zkr-item:active{transform:scale(.98)}
+.zkr-item-text{font-size:16px;font-weight:800;color:var(--text);line-height:1.8;flex:1}
+.zkr-item-count{font-size:14px;font-weight:900;color:var(--primary);margin-right:12px;font-variant-numeric:tabular-nums}
+.zkr-item-arrow{font-size:20px;color:var(--muted);margin-right:6px}
+.zkr-custom-form{background:var(--card);border:2px dashed var(--primary);border-radius:20px;padding:20px;margin-top:16px}
+.zkr-custom-form label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.zkr-custom-form input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:14px;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;outline:none}
+.zkr-custom-form input:focus{border-color:var(--primary);background:var(--card)}
+.zkr-custom-form button{width:100%;margin-top:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:14px;border:none;border-radius:14px;font-family:var(--font);font-size:15px;font-weight:800;cursor:pointer;box-shadow:var(--shadow-lg)}
+.zkr-custom-form button:active{transform:scale(.97)}
+.zkr-counter-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 30%, #0e7490 0%, #082630 45%, #050d14 100%);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s}
+.zkr-counter-overlay.show{display:flex;opacity:1}
+.zkr-counter-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zkr-counter-close:active{background:rgba(255,255,255,.3)}
+.zkr-counter-text{font-size:24px;font-weight:900;color:#fcd34d;text-align:center;margin-bottom:30px;line-height:2;text-shadow:0 0 24px rgba(251,191,36,.7),0 3px 10px rgba(0,0,0,.85);padding:0 20px}
+.zkr-counter-big{font-size:96px;font-weight:900;color:#fff;text-shadow:0 0 30px rgba(56,189,248,.6),0 4px 12px rgba(0,0,0,.5);margin-bottom:20px;font-variant-numeric:tabular-nums;transition:transform .15s}
+.zkr-counter-big.bump{transform:scale(1.08)}
+.zkr-tap-btn{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 70%, #0c4a6e 100%);border:6px solid rgba(255,255,255,.25);color:#fff;font-family:var(--font);font-size:22px;font-weight:900;cursor:pointer;transition:all .15s;box-shadow:0 0 0 6px rgba(56,189,248,.2),0 20px 60px rgba(14,165,233,.6),0 0 80px rgba(56,189,248,.35),inset 0 -8px 20px rgba(0,0,0,.25),inset 0 8px 20px rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.zkr-tap-btn:active{transform:scale(.94);box-shadow:0 0 0 4px rgba(56,189,248,.3),0 10px 30px rgba(14,165,233,.6),0 0 60px rgba(56,189,248,.5),inset 0 -4px 12px rgba(0,0,0,.3),inset 0 4px 12px rgba(255,255,255,.25)}
+.zkr-tap-btn .num{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.zkr-tap-btn .lbl{font-size:13px;opacity:.9;font-weight:700}
+.zkr-counter-stats{color:rgba(255,255,255,.85);font-size:13px;margin-top:24px;text-align:center;font-weight:600}
+.zkr-counter-reset{margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 20px;border-radius:12px;font-family:var(--font);font-size:12.5px;font-weight:700;cursor:pointer}
+.zkr-counter-reset:active{background:rgba(255,255,255,.25)}
+
+/* Splash */
+#splashOverlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:radial-gradient(ellipse at 50% 40%, #0e4a5c 0%, #082630 45%, #050d14 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px 20px 60px;text-align:center;transition:opacity .5s}
+#splashOverlay.hide{opacity:0;pointer-events:none}
+.splash-glow{position:absolute;top:50%;left:50%;width:250px;height:250px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(245,158,11,.3) 0%,transparent 65%);animation:glowPulse 3s ease-in-out infinite;pointer-events:none}
+@keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}}
+.splash-logo{position:relative;width:180px;height:180px;border-radius:42px;background:#0a1f18;padding:10px;box-shadow:0 0 0 3px rgba(245,158,11,.75),0 0 50px 12px rgba(245,158,11,.45),0 25px 70px rgba(0,0,0,.65);opacity:0;animation:logoIn 1.4s cubic-bezier(.34,1.56,.64,1) .2s forwards}
+.splash-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:32px}
+@keyframes logoIn{0%{opacity:0;transform:scale(.6) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.splash-title{position:relative;margin-top:32px;font-size:34px;font-weight:900;color:#fcd34d;letter-spacing:-1.5px;text-shadow:0 0 24px rgba(251,191,36,.75),0 3px 10px rgba(0,0,0,.85);opacity:0;animation:titleIn 1s ease .9s forwards}
+@keyframes titleIn{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+.splash-tagline{position:relative;margin-top:14px;font-size:14px;font-weight:700;color:rgba(255,255,255,.88);text-shadow:0 2px 6px rgba(0,0,0,.6);opacity:0;animation:tagIn 1s ease 1.6s forwards}
+@keyframes tagIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+.splash-divider{width:100px;height:2px;margin-top:20px;background:linear-gradient(90deg,transparent,#f59e0b,transparent);opacity:0;animation:dividerIn 1s ease 2s forwards}
+@keyframes dividerIn{to{opacity:1}}
+.splash-spinner{margin-top:32px;width:44px;height:44px;opacity:0;animation:tagIn .8s ease 2.4s forwards}
+.splash-spinner .ring{width:100%;height:100%;border:3px solid rgba(251,191,36,.18);border-top-color:#fbbf24;border-radius:50%;animation:spin 1s linear infinite;box-shadow:0 0 20px rgba(245,158,11,.4)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.splash-simple .splash-logo{animation:logoInSimple .8s cubic-bezier(.34,1.56,.64,1) .1s forwards}
+@keyframes logoInSimple{0%{opacity:0;transform:scale(.75)}100%{opacity:1;transform:scale(1)}}
+.splash-simple .splash-glow{animation:none;opacity:.6}
+.splash-simple .splash-title{animation:titleIn .6s ease .5s forwards}
+.splash-simple .splash-tagline,.splash-simple .splash-divider,.splash-simple .splash-spinner{display:none}
 </style>
 </head>
 <body>
+
+<!-- Splash -->
+<div id="splashOverlay">
+  <div class="splash-glow"></div>
+  <div class="splash-logo"><img src="icon.png" alt="همراه قضا"></div>
+  <div class="splash-title">همراه قضا</div>
+  <div class="splash-tagline">همراهی در مسیر آرامش</div>
+  <div class="splash-divider"></div>
+  <div class="splash-spinner"><div class="ring"></div></div>
+</div>
 
 <div id="lockScreen" class="screen">
   <div class="lock-icon">🔒</div>
@@ -250,6 +321,15 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
   <div id="historyContent"></div>
 </div>
 
+<div id="zekrScreen" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>📿 ذکر شمار</h1>
+    <div style="width:46px"></div>
+  </div>
+  <div id="zekrContent"></div>
+</div>
+
 <div id="aboutScreen" class="screen">
   <div class="app-header">
     <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -261,7 +341,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
     <p style="color:var(--text);margin-bottom:12px">ما باور داریم که گذشته، عدد نیست؛ مسیر است. و هر کسی، در هر نقطه‌ای از این مسیر ایستاده باشد، شایستهٔ همراهی است — نه سرزنش.</p>
     <p style="color:var(--text);margin-bottom:12px">برنامه هیچ‌گاه از طرف خود فتوا نمی‌دهد و در هر موضوع فقهی، شما را به سایت رسمی مرجع تقلیدتان ارجاع می‌دهد.</p>
     <div class="alert-info" style="margin-top:16px">📩 <b>نظر شما، مسیر ما را روشن می‌کند:</b><br>اگر ایده‌ای برای بهتر شدن برنامه داری یا جایی از آن اذیتت کرد، برای ما بنویس تا در نسخه‌های بعدی اعمال کنیم.</div>
-    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۹.۶ — ساخته شده برای آرامش شما ❤️</p>
+    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۱.۱ — ساخته شده برای آرامش شما ❤️</p>
   </div>
 </div>
 
@@ -273,6 +353,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
   </div>
   <button class="drawer-item" onclick="showScreen('settingsScreen');toggleDrawer(false)"><span>⚙️</span> تنظیمات</button>
   <button class="drawer-item" onclick="showScreen('historyScreen');toggleDrawer(false)"><span>📜</span> تاریخچه</button>
+  <button class="drawer-item" onclick="showScreen('zekrScreen');toggleDrawer(false)"><span>📿</span> ذکر شمار</button>
   <button class="drawer-item" id="drawerPinItem" onclick="managePin();toggleDrawer(false)"><span>🔐</span> تنظیم رمز عبور</button>
   <button class="drawer-item" onclick="showScreen('rulesScreen');toggleDrawer(false)"><span>📖</span> راهنمای احکام</button>
   <button class="drawer-item" onclick="showScreen('aboutScreen');toggleDrawer(false)"><span>ℹ️</span> درباره ما</button>
@@ -324,6 +405,18 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
   </div>
 </div>
 
+<div id="zekrCounterOverlay" class="zkr-counter-overlay">
+  <button class="zkr-counter-close" onclick="closeZekrCounter()">✕</button>
+  <div class="zkr-counter-text" id="zkrCounterText">صلوات</div>
+  <div class="zkr-counter-big" id="zkrCounterBig">۰</div>
+  <button class="zkr-tap-btn" onclick="tapZekr()">
+    <div class="num" id="zkrTapNum">۰</div>
+    <div class="lbl">بزن!</div>
+  </button>
+  <div class="zkr-counter-stats" id="zkrCounterStats">هدف: ۱۰۰ مرتبه</div>
+  <button class="zkr-counter-reset" onclick="resetZekrCounter()">شروع مجدد</button>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -366,6 +459,23 @@ const WELCOME_MESSAGES = [
   'بهت افتخار می‌کنیم که هنوز داری ادامه میدی. 🚀',
   'سلام رفیق! امروز هم در کنارت هستیم.',
   'خوش اومدی! یه نفس عمیق بکش، آماده‌ای برای امروز؟'
+];
+
+const DAILY_ZIKRS = {
+  0: { name: 'یکشنبه', text: 'یا ذالجلال و الاکرام' },
+  1: { name: 'دوشنبه', text: 'یا قاضی الحاجات' },
+  2: { name: 'سه شنبه', text: 'یا ارحم الراحمین' },
+  3: { name: 'چهارشنبه', text: 'یا حیّ یا قیوم' },
+  4: { name: 'پنج شنبه', text: 'لا اله الا الله الملک الحق المبین' },
+  5: { name: 'جمعه', text: 'اللهم صل علی محمد و آل محمد و عجل فرجهم' },
+  6: { name: 'شنبه', text: 'یا رب العالمین' }
+};
+
+const COMMON_ZIKRS = [
+  { id: 'salawat', text: 'صلوات (اللهم صل علی محمد و آل محمد)', label: 'صلوات' },
+  { id: 'istighfar', text: 'استغفرالله', label: 'استغفرالله' },
+  { id: 'lailaha', text: 'لا إله إلا الله', label: 'لا إله إلا الله' },
+  { id: 'alhamd', text: 'الحمدلله', label: 'الحمدلله' }
 ];
 
 const KAFFARA_TEXT = `
@@ -580,7 +690,7 @@ window.showBackupInfo = () => {
     <p style="color:var(--text); line-height:1.9;">• اگر برنامه را حذف کنید، در صورتی که قبلاً پشتیبان‌گیری خودکار را فعال کرده یا پشتیبان‌گیری دستی انجام داده باشید، می‌توانید هر زمان که برنامه را دوباره نصب کردید به اطلاعات قبلی خود دست پیدا کنید.</p>
     <p style="color:var(--text); line-height:1.9;">• اگر قصد تعویض موبایل خود را دارید، می‌توانید تنها با انتقال فایل پشتیبان به گوشی جدید خود، به اطلاعات قبلی خود در برنامهٔ گوشی جدید دست پیدا کنید.</p>
     <div class="alert-info" style="margin-top:12px;">⚠️ <b>توجه:</b> اطلاعات برنامه و فایل پشتیبان فقط روی همین گوشی ذخیره می‌شود؛ بنابراین اگر حافظهٔ گوشی پاک شود، همهٔ اطلاعات از بین می‌رود.</div>
-    <div class="alert-info" style="margin-top:12px;">💡 نام فایل پشتیبان خودکار: <b>hamrah-qada-auto-backup.hqbackup</b><br>نام فایل پشتیبان دستی: <b>hamrah-qada-backup.hqbackup</b></div>
+    <div class="alert-info" style="margin-top:12px;">💡 نام فایل پشتیبان خودکار: <b>hamrah-qada-auto-backup.json</b><br>نام فایل پشتیبان دستی: <b>hamrah-qada-backup.json</b></div>
   `);
 };
 
@@ -595,21 +705,15 @@ function showScreen(id){
   if(id === 'goalScreen') renderGoalScreen();
   if(id === 'rulesScreen') renderRules();
   if(id === 'historyScreen') renderHistory();
+  if(id === 'zekrScreen') renderZekrScreen();
   window.scrollTo(0, 0);
 }
 window.showScreen = showScreen;
 
-window.goBack = () => {
-  if(currentScreen !== 'appScreen') {
-    showScreen('appScreen');
-  }
-};
+window.goBack = () => { if(currentScreen !== 'appScreen') showScreen('appScreen'); };
 
 window.handleBackPress = () => {
-  if(currentScreen !== 'appScreen') {
-    showScreen('appScreen');
-    return 'handled';
-  }
+  if(currentScreen !== 'appScreen') { showScreen('appScreen'); return 'handled'; }
   return 'exit';
 };
 
@@ -710,14 +814,6 @@ function load(){
     if(p.profile) Object.assign(state.profile, p.profile);
     if(p.counts) for(const k in state.counts){ if(p.counts[k]) Object.assign(state.counts[k], p.counts[k]); }
     if(p.dailyHistory) state.dailyHistory = p.dailyHistory;
-    if(p.dailyLog){
-      for(const dk in p.dailyLog){
-        if(!state.dailyHistory[dk]) state.dailyHistory[dk] = { done:{}, added:{}, quota:null };
-        for(const pk in p.dailyLog[dk]){
-          state.dailyHistory[dk].done[pk] = (state.dailyHistory[dk].done[pk] || 0) + p.dailyLog[dk][pk];
-        }
-      }
-    }
     if(p.settings) Object.assign(state.settings, p.settings);
     if(p.currentMotiv) state.currentMotiv = p.currentMotiv;
     if(p.lastOpenDate) state.lastOpenDate = p.lastOpenDate;
@@ -765,15 +861,8 @@ setInterval(() => {
 
 /* ============ LOCKOUT + UNLOCK ============ */
 const LOCKOUT_DURATIONS = [
-  30*1000,      // 30s (اولین بار: 5 اشتباه)
-  60*1000,      // 1min (دومین بار: 5 اشتباه)
-  2*60*1000,    // 2min
-  3*60*1000,    // 3min
-  5*60*1000,    // 5min
-  10*60*1000,   // 10min
-  15*60*1000,   // 15min
-  30*60*1000,   // 30min
-  60*60*1000    // 1h
+  30*1000, 60*1000, 2*60*1000, 3*60*1000, 5*60*1000,
+  10*60*1000, 15*60*1000, 30*60*1000, 60*60*1000
 ];
 
 function updateLockoutUI(){
@@ -791,7 +880,6 @@ function updateLockoutUI(){
     $('#unlockBtn').disabled = false;
   }
 }
-
 setInterval(updateLockoutUI, 1000);
 
 window.unlockApp = () => {
@@ -810,9 +898,7 @@ window.unlockApp = () => {
   } else {
     state.settings.pinAttempts = (state.settings.pinAttempts || 0) + 1;
     let level = state.settings.lockoutLevel || 0;
-    let threshold = level === 0 ? 5 : 5;
-    if(level === 1) threshold = 5;
-    if(level >= 2) threshold = 1;
+    let threshold = level === 0 ? 5 : (level === 1 ? 5 : 1);
     if(state.settings.pinAttempts >= threshold){
       const duration = LOCKOUT_DURATIONS[Math.min(level, LOCKOUT_DURATIONS.length - 1)];
       state.settings.lockoutUntil = Date.now() + duration;
@@ -884,9 +970,7 @@ window.managePin = () => {
         state.settings.pinAttempts = 0;
         state.settings.lockoutLevel = 0;
         state.settings.lockoutUntil = 0;
-        save();
-        updateDrawerPin();
-        toast('رمز عبور غیرفعال شد');
+        save(); updateDrawerPin(); toast('رمز عبور غیرفعال شد');
       }
     });
   } else {
@@ -912,8 +996,7 @@ window.managePin = () => {
                           state.settings.pinAttempts = 0;
                           state.settings.lockoutLevel = 0;
                           state.settings.lockoutUntil = 0;
-                          save();
-                          updateDrawerPin();
+                          save(); updateDrawerPin();
                           toast('رمز عبور و کلیدواژه با موفقیت فعال شد 🔐');
                         } else { toast('کلیدواژه باید بین ۱ تا ۱۰ کاراکتر باشد'); return false; }
                       }
@@ -975,8 +1058,6 @@ window.nextSalawat = () => {
     $('#salawatBtn').onclick = closeSalawat;
     state.salawatCount = (state.salawatCount || 0) + 3;
     state.lastSalawatDate = todayISO();
-    const h = ensureHistory(todayISO());
-    h.salawat = (h.salawat || 0) + 3;
     save();
   } else {
     $('#salawatCounter').textContent = toFa(salawatCurrent);
@@ -1066,6 +1147,7 @@ function renderOnboard(){
       <button class="opt ${obData.goalType==='later'?'selected':''}" onclick="pick('goalType','later')"><span>فعلاً نمی‌دانم، بعداً تنظیم می‌کنم</span></button>`;
     if(obData.goalType === 'daily'){
       html += `<label>روزی چند نماز؟<input type="text" inputmode="numeric" id="goalDailyInp" value="${obData.goalDaily}" placeholder="۵"></label>`;
+      html += `<div id="goalDailyPreview" style="margin-top:10px;font-size:13px;color:var(--primary);font-weight:700;line-height:1.8"></div>`;
     } else if(obData.goalType === 'deadline'){
       const t = getTodayShamsiParts();
       let yearOpts = '', monthOpts = '', dayOpts = '';
@@ -1085,6 +1167,7 @@ function renderOnboard(){
       </div>`;
     }
     html += `<button class="btn primary" style="margin-top:24px" onclick="saveGoal()">ادامه</button>`;
+    setTimeout(updateGoalDailyPreview, 50);
   }
   else if(step === 'reminder'){
     html += `<h2>یادآور روزانه ${req}</h2><p>چه ساعتی یادت بیاورم؟</p>
@@ -1107,6 +1190,21 @@ function renderOnboard(){
       <button class="btn success" onclick="finishOnboard()" style="padding:18px;font-size:17px">شروع برنامه</button>`;
   }
   c.innerHTML = html;
+}
+
+function updateGoalDailyPreview(){
+  const preview = $('#goalDailyPreview');
+  if(!preview) return;
+  const daily = parseNum(($('#goalDailyInp')||{}).value, 0);
+  if(daily <= 0){ preview.textContent = ''; return; }
+  const totalPrayers = PRAYERS.reduce((s,p)=>s+(obData.prayers[p.key]||0), 0);
+  if(totalPrayers <= 0){ preview.textContent = ''; return; }
+  const daysToFinish = Math.ceil(totalPrayers / daily);
+  const today = getTodayShamsiParts();
+  const todayJDN = jalaliToJDN(today.y, today.m, today.d);
+  const finishParts = jdnToShamsiParts(todayJDN + daysToFinish);
+  const finishDateStr = `${toFa(finishParts.d)} ${MONTHS[finishParts.m-1]} ${toFa(finishParts.y)}`;
+  preview.innerHTML = `📅 طبق انتخاب <b>${fmt(daily)}</b> نماز در روز، شما تا <b>${finishDateStr}</b> نمازهای قضای خود را به اتمام می‌رسانید.`;
 }
 
 window.updateDays = () => {
@@ -1476,16 +1574,14 @@ window.handleAct = (key, act) => {
     item.rem++; addToHistory(todayKey, 'added', key, 1);
     state.profile.underNotified = false;
     state.profile.expiredNotified = false;
-    playSound('add');
-    vibrate(15);
+    playSound('add'); vibrate(15);
     save(); renderApp();
   } else if(act === 'done'){
     if(item.rem <= 0){ toast('موردی برای انجام نمانده'); return; }
     item.rem--; item.done++;
     addToHistory(todayKey, 'done', key, 1);
     setQuotaIfNeeded(todayKey, getTodayPlan()?.target || 0);
-    playSound('done');
-    vibrate(20);
+    playSound('done'); vibrate(20);
     if(!state.firstPrayerCelebrated){
       state.firstPrayerCelebrated = true;
       save();
@@ -1590,7 +1686,7 @@ function renderSettings(){
     <div class="settings-title">داده‌ها <button class="info-btn" onclick="showBackupInfo()">i</button></div>
     <div class="settings-list">
       <div class="settings-item" onclick="exportData()">
-        <div><div class="settings-item-title">⬇️ ذخیره و انتقال اطلاعات</div><div class="settings-item-sub">دریافت فایل پشتیبان (ذخیره در پوشهٔ دانلود)</div></div>
+        <div><div class="settings-item-title">⬇️ ذخیرهٔ فایل پشتیبان دستی</div><div class="settings-item-sub">دریافت فایل پشتیبان (ذخیره در پوشهٔ دانلود)</div></div>
         <span>‹</span>
       </div>
       <div class="settings-item" onclick="promptImport()">
@@ -1612,7 +1708,7 @@ function renderSettings(){
         </div>
         <input type="checkbox" id="autoBackupChk" ${autoBackupOn} onchange="toggleAutoBackup(this.checked)">
       </div>
-      <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">فایل خودکار در پوشهٔ <b>Download</b> با نام <b>hamrah-qada-auto-backup.hqbackup</b> ذخیره می‌شود.</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">فایل خودکار در پوشهٔ <b>Download</b> با نام <b>hamrah-qada-auto-backup.json</b> ذخیره می‌شود.</div>
     </div>
   `;
 }
@@ -1660,7 +1756,8 @@ function renderGoalScreen(){
     <button class="opt ${g.goalType==='later'||!g.goalType?'selected':''}" onclick="pickGoalType('later')"><span>فعلاً نمی‌دانم، بعداً تنظیم می‌کنم</span></button>`;
 
   if(g.goalType === 'daily'){
-    html += `<label>روزی چند نماز؟<input type="text" inputmode="numeric" id="set_goalDaily" value="${g.goalDaily||''}" placeholder="۵"></label>`;
+    html += `<label>روزی چند نماز؟<input type="text" inputmode="numeric" id="set_goalDaily" value="${g.goalDaily||''}" placeholder="۵" oninput="updateGoalDailyPreviewSettings()"></label>`;
+    html += `<div id="goalDailyPreviewSettings" style="margin-top:10px;font-size:13px;color:var(--primary);font-weight:700;line-height:1.8"></div>`;
   } else if(g.goalType === 'deadline'){
     const t = getTodayShamsiParts();
     const curY = parseInt(g.goalYear) || t.y;
@@ -1679,7 +1776,23 @@ function renderGoalScreen(){
   }
   html += `<button class="btn primary" style="margin-top:24px" onclick="saveGoalFromSettings()">ذخیره هدف</button></div>`;
   c.innerHTML = html;
+  setTimeout(updateGoalDailyPreviewSettings, 50);
 }
+
+window.updateGoalDailyPreviewSettings = () => {
+  const preview = $('#goalDailyPreviewSettings');
+  if(!preview) return;
+  const daily = parseNum(($('#set_goalDaily')||{}).value, 0);
+  if(daily <= 0){ preview.textContent = ''; return; }
+  const totalPrayers = PRAYERS.reduce((s,p)=>s+state.counts[p.key].rem, 0);
+  if(totalPrayers <= 0){ preview.textContent = ''; return; }
+  const daysToFinish = Math.ceil(totalPrayers / daily);
+  const today = getTodayShamsiParts();
+  const todayJDN = jalaliToJDN(today.y, today.m, today.d);
+  const finishParts = jdnToShamsiParts(todayJDN + daysToFinish);
+  const finishDateStr = `${toFa(finishParts.d)} ${MONTHS[finishParts.m-1]} ${toFa(finishParts.y)}`;
+  preview.innerHTML = `📅 طبق انتخاب <b>${fmt(daily)}</b> نماز در روز، شما تا <b>${finishDateStr}</b> نمازهای قضای خود را به اتمام می‌رسانید.`;
+};
 
 window.pickGoalType = (type) => { state.profile.goalType = type; renderGoalScreen(); };
 
@@ -1699,6 +1812,7 @@ window.saveGoalFromSettings = () => {
     const n = parseNum($('#set_goalDaily').value, 5);
     if(n <= 0){ toast('تعداد باید حداقل ۱ باشد'); return; }
     state.profile.goalDaily = n;
+    state.profile.goalType = 'daily';
   } else if(type === 'deadline'){
     const y = parseInt($('#set_goalYear').value);
     const m = parseInt($('#set_goalMonth').value);
@@ -1710,6 +1824,9 @@ window.saveGoalFromSettings = () => {
     state.profile.goalYear = String(y);
     state.profile.goalMonth = String(m);
     state.profile.goalDay = String(d);
+    state.profile.goalType = 'deadline';
+    // Check if under
+    setTimeout(checkDeadlineAlerts, 300);
   }
   state.profile.underNotified = false;
   state.profile.expiredNotified = false;
@@ -1767,66 +1884,62 @@ function decryptBackup(rawStr, password){
 window.exportData = () => {
   const dataToSave = JSON.parse(JSON.stringify(state));
   if(state.settings.pin){
-    dataToSave._encrypted = true;
-    dataToSave._needPin = true;
     const encStr = encryptBackup(dataToSave, state.settings.pin);
-    const blob = new Blob([encStr], {type:'application/octet-stream'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'hamrah-qada-backup.hqbackup';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    if(window.AndroidBridge && AndroidBridge.saveBackupFile){
+      AndroidBridge.saveBackupFile('hamrah-qada-backup.json', encStr);
+    } else {
+      const blob = new Blob([encStr], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamrah-qada-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
     toast('پشتیبان رمزگذاری‌شده ذخیره شد');
   } else {
-    const blob = new Blob([JSON.stringify(dataToSave)], {type:'application/octet-stream'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'hamrah-qada-backup.hqbackup';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    const jsonStr = JSON.stringify(dataToSave);
+    if(window.AndroidBridge && AndroidBridge.saveBackupFile){
+      AndroidBridge.saveBackupFile('hamrah-qada-backup.json', jsonStr);
+    } else {
+      const blob = new Blob([jsonStr], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamrah-qada-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
     toast('پشتیبان دانلود شد');
   }
 };
 
 window.promptImport = () => {
-  showModal('بازیابی اطلاعات', 'برای بازیابی اطلاعات باید به دنبال فایلی با نام <b>hamrah-qada-auto-backup.hqbackup</b> یا با نام <b>hamrah-qada-backup.hqbackup</b> باشید.', {
+  showModal('بازیابی اطلاعات', `برای بازیابی اطلاعات باید به دنبال فایلی<br><br>با نام:<br><b>hamrah-qada-auto-backup.json</b><br>و یا با نام:<br><b>hamrah-qada-backup.json</b><br><br>باشید.`, {
     confirmText: 'انتخاب فایل',
     onConfirm: () => {
       const input = document.createElement('input');
       input.type = 'file';
-      input.accept = '.hqbackup,.json,application/json';
+      input.accept = '.json,application/json';
       input.onchange = (e) => {
         const f = e.target.files[0];
         if(!f) return;
         const r = new FileReader();
         r.onload = () => {
-          const raw = r.result;
-          const handleDecoded = (obj) => {
-            if(obj && obj._encrypted && obj._needPin){
-              showModal('رمز عبور فایل پشتیبان', 'این فایل رمزگذاری‌شده است. برای باز کردن، رمز عبور برنامهٔ قبلی را وارد کنید:', {
-                isPrompt: true, isPassword: true, maxlength: 4,
-                onConfirm: (pin) => {
-                  const pinStr = toEn(pin).replace(/\D/g,'');
-                  const dec = decryptBackup(raw, pinStr);
-                  if(dec){
-                    localStorage.setItem(KEY, JSON.stringify(dec));
-                    location.reload();
-                  } else {
-                    toast('رمز عبور اشتباه است');
-                    return false;
-                  }
-                }
-              });
-            } else {
-              localStorage.setItem(KEY, JSON.stringify(obj));
-              location.reload();
-            }
-          };
+          const raw = String(r.result || '').trim();
+          let parsed = null;
+          let isEncrypted = false;
           try {
-            const obj = JSON.parse(raw);
-            handleDecoded(obj);
+            parsed = JSON.parse(raw);
           } catch(e) {
-            showModal('رمز عبور فایل پشتیبان', 'برای باز کردن فایل، رمز عبور برنامهٔ قبلی را وارد کنید:', {
+            if(raw.startsWith('HQENC:')) isEncrypted = true;
+            else {
+              showModal('فایل نامعتبر', 'فایل انتخاب‌شده یک فایل پشتیبان معتبر نیست.', {
+                hideCancel: true, confirmText: 'متوجه شدم'
+              });
+              return;
+            }
+          }
+          if(isEncrypted){
+            showModal('رمز عبور فایل پشتیبان', 'این فایل رمزگذاری‌شده است. برای باز کردن، رمز عبور برنامهٔ قبلی را وارد کنید:', {
               isPrompt: true, isPassword: true, maxlength: 4,
               onConfirm: (pin) => {
                 const pinStr = toEn(pin).replace(/\D/g,'');
@@ -1835,10 +1948,17 @@ window.promptImport = () => {
                   localStorage.setItem(KEY, JSON.stringify(dec));
                   location.reload();
                 } else {
-                  toast('رمز عبور اشتباه است یا فایل معتبر نیست');
+                  toast('رمز عبور اشتباه است');
                   return false;
                 }
               }
+            });
+          } else if(parsed && typeof parsed === 'object' && parsed.counts && parsed.profile){
+            localStorage.setItem(KEY, JSON.stringify(parsed));
+            location.reload();
+          } else {
+            showModal('فایل نامعتبر', 'فایل انتخاب‌شده یک فایل پشتیبان معتبر نیست.', {
+              hideCancel: true, confirmText: 'متوجه شدم'
             });
           }
         };
@@ -1869,12 +1989,11 @@ function resetEverything(){
   toast('همه اطلاعات پاک شد');
 }
 
-/* ============ RULES (updated) ============ */
+/* ============ RULES ============ */
 function renderRules(){
   const marja = MARJAS.find(m => m.id === state.profile.marja);
   const isKhamenei = marja && marja.id === 'khamenei';
   const refWord = isKhamenei ? 'پرسش و پاسخ' : 'رساله';
-  
   let links = '';
   if(marja && marja.url){
     if(marja.url2){
@@ -1888,7 +2007,6 @@ function renderRules(){
       </div>`;
     }
   } else { links = `<p style="padding:16px;color:var(--muted)">مرجعی انتخاب نشده. از تنظیمات، مرجع خود را وارد کنید.</p>`; }
-  
   $('#rulesContent').innerHTML = `<div class="card">
     <h2 style="font-size:16px">راهنمای احکام</h2>
     <p style="font-size:13px;color:var(--primary);font-weight:700">این برنامه ابزار محاسبه و پیگیری است. توصیه می‌شود حتماً برای احکام مورد نیاز، به <b>${refWord}</b> مرجع خود در سایت رسمی‌شان مراجعه فرمایید.</p>
@@ -1931,10 +2049,8 @@ function renderHistory(){
 
   const todayP = getTodayShamsiParts();
   if(histYear === null){ histYear = todayP.y; histMonth = todayP.m; }
-
   const firstY = bounds.first.y, firstM = bounds.first.m;
   const lastY = todayP.y, lastM = todayP.m;
-
   if(histYear < firstY || histYear > lastY){ histYear = todayP.y; histMonth = todayP.m; }
   if(histYear === firstY && histMonth < firstM){ histMonth = firstM; }
   if(histYear === lastY && histMonth > lastM){ histMonth = lastM; }
@@ -1943,7 +2059,6 @@ function renderHistory(){
   if(prevM < 1){ prevM = 12; prevY--; }
   let nextM = histMonth + 1, nextY = histYear;
   if(nextM > 12){ nextM = 1; nextY++; }
-
   const canPrev = !(prevY < firstY || (prevY === firstY && prevM < firstM));
   const canNext = !(nextY > lastY || (nextY === lastY && nextM > lastM));
 
@@ -1961,9 +2076,8 @@ function renderHistory(){
     const hasDone = h && h.done && Object.values(h.done).some(v => v > 0);
     const hasAdded = h && h.added && Object.values(h.added).some(v => v > 0);
     if(histShowEmpty) return true;
-    return hasDone || hasAdded || (h && h.salawat > 0);
+    return hasDone || hasAdded;
   });
-
   filtered.sort((a,b) => b.d - a.d);
 
   let maxSum = 0, recordIso = null;
@@ -1985,54 +2099,42 @@ function renderHistory(){
     const d2 = new Date(sortedIsos[i] + 'T12:00:00');
     const diff = Math.round((d2 - d1) / 86400000);
     if(diff === 1){ run++; } else { run = 1; }
-    if(run >= 7){
-      for(let j=0; j<7; j++){ const idx = i - j; if(idx >= 0) streakIsos.add(sortedIsos[idx]); }
-    }
+    if(run >= 7){ for(let j=0; j<7; j++){ const idx = i - j; if(idx >= 0) streakIsos.add(sortedIsos[idx]); } }
   }
 
   let cardsHtml = '';
   if(filtered.length === 0){
-    cardsHtml = `<div class="card" style="text-align:center;padding:30px 20px">
-      <p style="color:var(--muted)">در این ماه چیزی ثبت نشده است.</p>
-    </div>`;
+    cardsHtml = `<div class="card" style="text-align:center;padding:30px 20px"><p style="color:var(--muted)">در این ماه چیزی ثبت نشده است.</p></div>`;
   } else {
     const todayIso = todayISO();
     const yesterdayObj = new Date(); yesterdayObj.setDate(yesterdayObj.getDate()-1);
     const yesterdayIso = yesterdayObj.getFullYear()+'-'+String(yesterdayObj.getMonth()+1).padStart(2,'0')+'-'+String(yesterdayObj.getDate()).padStart(2,'0');
-
     filtered.forEach(x => {
       const h = state.dailyHistory[x.iso];
       const hasDone = h && h.done && Object.values(h.done).some(v => v > 0);
       const hasAdded = h && h.added && Object.values(h.added).some(v => v > 0);
-      const hasSalawat = h && h.salawat > 0;
-
-      if(!hasDone && !hasAdded && !hasSalawat){
+      if(!hasDone && !hasAdded){
         cardsHtml += `<div class="hist-day-card"><div class="hist-day-header"><div class="hist-day-date">${formatShamsiDayMonth(x.dateObj)}</div></div><div class="hist-empty-day">بدون ثبت</div></div>`;
         return;
       }
-
       let badges = '';
       if(x.iso === todayIso) badges += '<span class="hist-badge today">امروز</span>';
       else if(x.iso === yesterdayIso) badges += '<span class="hist-badge yesterday">دیروز</span>';
       if(x.iso === recordIso && maxSum > 0) badges += '<span class="hist-badge record">🏆 رکورد</span>';
       if(streakIsos.has(x.iso)) badges += '<span class="hist-badge streak">🔥 هفته کامل</span>';
-
       let quotaStatus = '';
       if(h.quota && h.quota > 0){
         const sumDone = PRAYERS.reduce((s,p) => s + (h.done[p.key] || 0), 0);
         if(sumDone < h.quota) quotaStatus = `<div class="hist-quota-status">سهمیه: ${fmt(sumDone)} از ${fmt(h.quota)}</div>`;
       }
-
       let doneHtml = '';
       if(hasDone){
         const items = [];
         PRAYERS.forEach(p => { if(h.done[p.key] > 0) items.push(`نماز ${p.name}: ${fmt(h.done[p.key])}`); });
         if(h.done.fasts > 0) items.push(`روزه: ${fmt(h.done.fasts)}`);
-        if(hasSalawat) items.push(`🌹 صلوات: ${fmt(h.salawat)}`);
         const total = PRAYERS.reduce((s,p) => s + (h.done[p.key] || 0), 0) + (h.done.fasts || 0);
         doneHtml = `<div class="hist-done-box"><b>✓ خوانده‌شده (${fmt(total)} مورد):</b><br>${items.join(' • ')}</div>`;
       }
-
       let addedHtml = '';
       if(hasAdded){
         const items = [];
@@ -2040,7 +2142,6 @@ function renderHistory(){
         if(h.added.fasts > 0) items.push(`روزه: +${fmt(h.added.fasts)}`);
         if(items.length){ addedHtml = `<div class="hist-added-box"><b>+ اضافه‌شده:</b><br>${items.join(' • ')}</div>`; }
       }
-
       cardsHtml += `<div class="hist-day-card">
         <div class="hist-day-header"><div class="hist-day-date">${formatShamsiDayMonth(x.dateObj)} ${badges}</div></div>
         ${quotaStatus}${doneHtml}${addedHtml}
@@ -2122,9 +2223,120 @@ window.histPickerYearChange = (newY) => {
 
 window.histPickMonth = (m) => { histMonth = m; window.closeModal(); renderHistory(); };
 
+/* ============ ZEKR ============ */
+let zekrCounts = {};
+try { const s = localStorage.getItem('zekr_counts'); if(s) zekrCounts = JSON.parse(s); } catch(e){}
+
+function zekrTodayCount(id){
+  const t = todayISO();
+  if(!zekrCounts[t]) return 0;
+  return zekrCounts[t][id] || 0;
+}
+function zekrInc(id){
+  const t = todayISO();
+  if(!zekrCounts[t]) zekrCounts[t] = {};
+  zekrCounts[t][id] = (zekrCounts[t][id] || 0) + 1;
+  try { localStorage.setItem('zekr_counts', JSON.stringify(zekrCounts)); } catch(e){}
+}
+
+function renderZekrScreen(){
+  const day = new Date().getDay();
+  const z = DAILY_ZIKRS[day];
+  const listHtml = COMMON_ZIKRS.map(zz => {
+    const cnt = zekrTodayCount(zz.id);
+    return `<div class="zkr-item" onclick="openZekrCounter('${zz.id}')">
+      <div class="zkr-item-text">${zz.text}</div>
+      <div class="zkr-item-count">${toFa(cnt)}</div>
+      <div class="zkr-item-arrow">‹</div>
+    </div>`;
+  }).join('');
+
+  $('#zekrContent').innerHTML = `
+    <div class="zkr-today">
+      <div class="zkr-today-label">🌙 ذکر امروز — ۱۰۰ مرتبه</div>
+      <div class="zkr-today-text">${z.text}</div>
+      <div class="zkr-today-count">۱۰۰ مرتبه بگو</div>
+      <button class="zkr-today-btn" onclick="openZekrCounter('today')">شروع شمارش</button>
+    </div>
+    <div class="zkr-section-title">✨ اذکار پرکاربرد</div>
+    <div class="zkr-list">${listHtml}</div>
+    <div class="zkr-section-title">✍️ ذکر دلخواه</div>
+    <div class="zkr-custom-form">
+      <label>متن ذکر خودت را وارد کن:</label>
+      <input type="text" id="customZekrInput" placeholder="مثلاً: یا رحیم">
+      <button onclick="useCustomZekr()">شمارش این ذکر</button>
+    </div>
+  `;
+}
+
+let currentZekr = { id:null, text:'', count:0, target:100 };
+window.openZekrCounter = (id) => {
+  let zekrText = '';
+  if(id === 'today'){
+    const day = new Date().getDay();
+    zekrText = DAILY_ZIKRS[day].text;
+    currentZekr.id = 'today_' + todayISO();
+  } else if(id === 'custom'){
+    const val = ($('#customZekrInput')||{}).value || '';
+    if(!val.trim()){ toast('لطفاً متن ذکر را وارد کن'); return; }
+    zekrText = val.trim();
+    currentZekr.id = 'custom_' + zekrText;
+  } else {
+    const zz = COMMON_ZIKRS.find(x => x.id === id);
+    if(!zz) return;
+    zekrText = zz.text;
+    currentZekr.id = zz.id;
+  }
+  currentZekr.text = zekrText;
+  currentZekr.count = zekrTodayCount(currentZekr.id);
+  currentZekr.target = 100;
+  $('#zkrCounterText').textContent = zekrText;
+  $('#zkrCounterBig').textContent = toFa(currentZekr.count);
+  $('#zkrTapNum').textContent = toFa(currentZekr.count);
+  $('#zkrCounterStats').textContent = `هدف: ${toFa(100)} مرتبه`;
+  $('#zekrCounterOverlay').classList.add('show');
+};
+
+window.useCustomZekr = () => { openZekrCounter('custom'); };
+
+window.tapZekr = () => {
+  currentZekr.count++;
+  zekrInc(currentZekr.id);
+  const big = $('#zkrCounterBig');
+  big.textContent = toFa(currentZekr.count);
+  big.classList.add('bump');
+  setTimeout(() => big.classList.remove('bump'), 150);
+  $('#zkrTapNum').textContent = toFa(currentZekr.count);
+  vibrate(12);
+  if(currentZekr.count === currentZekr.target){
+    $('#zkrCounterStats').textContent = `🎉 مبارک! ${toFa(currentZekr.target)} مرتبه کامل شد`;
+    vibrate([50, 50, 100]);
+  }
+};
+
+window.resetZekrCounter = () => {
+  if(!confirm('شمارش این ذکر از صفر شروع شود؟')) return;
+  currentZekr.count = 0;
+  const t = todayISO();
+  if(zekrCounts[t] && zekrCounts[t][currentZekr.id]){
+    delete zekrCounts[t][currentZekr.id];
+    try { localStorage.setItem('zekr_counts', JSON.stringify(zekrCounts)); } catch(e){}
+  }
+  $('#zkrCounterBig').textContent = toFa(0);
+  $('#zkrTapNum').textContent = toFa(0);
+  $('#zkrCounterStats').textContent = `هدف: ${toFa(100)} مرتبه`;
+};
+
+window.closeZekrCounter = () => {
+  $('#zekrCounterOverlay').classList.remove('show');
+  renderZekrScreen();
+};
+
+/* ============ INIT ============ */
 function init(){
   document.documentElement.setAttribute('data-theme', 'light');
   updateDrawerPin();
+  
   if(load()){
     document.documentElement.setAttribute('data-theme', state.settings.theme || 'light');
     updateDrawerPin();
@@ -2159,7 +2371,29 @@ function init(){
     renderOnboard();
   }
 }
-init();
+
+// Splash logic
+function showSplash(){
+  const KEY_FIRST = 'hamrah_splash_shown_v1';
+  let isFirst = false;
+  try {
+    isFirst = !localStorage.getItem(KEY_FIRST);
+    if(isFirst) localStorage.setItem(KEY_FIRST, '1');
+  } catch(e){}
+  const overlay = document.getElementById('splashOverlay');
+  if(!isFirst) overlay.classList.add('splash-simple');
+  const duration = isFirst ? 5000 : 2200;
+  setTimeout(() => {
+    overlay.classList.add('hide');
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      // Now init app
+      init();
+    }, 500);
+  }, duration);
+}
+
+showSplash();
 
 })();
 </script>

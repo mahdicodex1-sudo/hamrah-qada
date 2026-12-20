@@ -224,7 +224,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 #splashOverlay.hide{opacity:0;pointer-events:none}
 .splash-glow{position:absolute;top:50%;left:50%;width:250px;height:250px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(245,158,11,.3) 0%,transparent 65%);animation:glowPulse 3s ease-in-out infinite;pointer-events:none}
 @keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}}
-.splash-logo{position:relative;width:180px;height:180px;border-radius:42px;background:#0a1f18;padding:10px;box-shadow:0 0 0 3px rgba(245,158,11,.75),0 0 50px 12px rgba(245,158,11,.45),0 25px 70px rgba(0,0,0,.65);opacity:0;animation:logoIn 1.4s cubic-bezier(.34,1.56,.64,1) .2s forwards}
+.splash-logo{position:relative;width:220px;height:220px;border-radius:0;background:transparent;padding:0;opacity:0;animation:logoIn 1.4s cubic-bezier(.34,1.56,.64,1) .2s forwards;filter:drop-shadow(0 0 30px rgba(245,158,11,.45)) drop-shadow(0 20px 40px rgba(0,0,0,.5))}
 .splash-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:32px}
 @keyframes logoIn{0%{opacity:0;transform:scale(.6) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 .splash-title{position:relative;margin-top:32px;font-size:34px;font-weight:900;color:#fcd34d;letter-spacing:-1.5px;text-shadow:0 0 24px rgba(251,191,36,.75),0 3px 10px rgba(0,0,0,.85);opacity:0;animation:titleIn 1s ease .9s forwards}

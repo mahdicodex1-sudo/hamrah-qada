@@ -50,26 +50,23 @@ jobs:
           cp done.mp3 app/src/main/assets/done.mp3
           if [ -f Vazirmatn-Bold.woff2 ]; then cp Vazirmatn-Bold.woff2 app/src/main/assets/; fi
           if [ -f Vazirmatn-Black.woff2 ]; then cp Vazirmatn-Black.woff2 app/src/main/assets/; fi
+          if [ -f icon.png ]; then cp icon.png app/src/main/assets/icon.png; fi
+          if [ -f icon2.png ]; then cp icon2.png app/src/main/assets/icon2.png; fi
 
           if [ -f icon.png ]; then
-            cp icon.png app/src/main/assets/icon.png
             cp icon.png app/src/main/res/drawable/splash_logo.png
-
             convert icon.png -resize 48x48 app/src/main/res/mipmap-mdpi/ic_launcher.png
             convert icon.png -resize 72x72 app/src/main/res/mipmap-hdpi/ic_launcher.png
             convert icon.png -resize 96x96 app/src/main/res/mipmap-xhdpi/ic_launcher.png
             convert icon.png -resize 144x144 app/src/main/res/mipmap-xxhdpi/ic_launcher.png
             convert icon.png -resize 192x192 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-
             echo '<?xml version="1.0" encoding="utf-8"?><shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#0a1f18"/></shape>' > app/src/main/res/drawable/ic_launcher_background.xml
-
             for size in mdpi:108 hdpi:162 xhdpi:216 xxhdpi:324 xxxhdpi:432; do
               folder="${size%%:*}"
               total="${size##*:}"
               safe=$(( total * 95 / 100 ))
               convert icon.png -resize ${safe}x${safe} -gravity center -background none -extent ${total}x${total} app/src/main/res/mipmap-${folder}/ic_launcher_foreground.png
             done
-
             echo '<?xml version="1.0" encoding="utf-8"?><adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>' > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           else
             convert -size 512x512 gradient:#0e7490-#0b1220 app/src/main/res/drawable/splash_logo.png
@@ -113,8 +110,8 @@ jobs:
                   applicationId "ir.hamrahnoor.qada"
                   minSdk 24
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
+                  versionCode 3
+                  versionName "1.2"
               }
               signingConfigs {
                   release {
@@ -319,6 +316,9 @@ jobs:
                   s.setSupportMultipleWindows(true);
                   s.setAllowFileAccessFromFileURLs(true);
                   s.setAllowUniversalAccessFromFileURLs(true);
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                      s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+                  }
 
                   webView.addJavascriptInterface(new Object() {
                       @JavascriptInterface

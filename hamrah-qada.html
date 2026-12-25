@@ -181,7 +181,6 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 .salawat-step{font-size:14px;opacity:.9;margin-bottom:12px}
 .salawat-close{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 24px;border-radius:12px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;margin-top:12px}
 
-/* Zekr */
 .zkr-today{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:18px;box-shadow:0 12px 30px rgba(245,158,11,.35);position:relative;overflow:hidden}
 .zkr-today::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 60%);pointer-events:none}
 .zkr-today-label{font-size:12px;font-weight:700;opacity:.9;margin-bottom:8px;letter-spacing:.5px}
@@ -219,13 +218,12 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 .zkr-counter-reset{margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 20px;border-radius:12px;font-family:var(--font);font-size:12.5px;font-weight:700;cursor:pointer}
 .zkr-counter-reset:active{background:rgba(255,255,255,.25)}
 
-/* Splash */
 #splashOverlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:radial-gradient(ellipse at 50% 40%, #0e4a5c 0%, #082630 45%, #050d14 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px 20px 60px;text-align:center;transition:opacity .5s}
 #splashOverlay.hide{opacity:0;pointer-events:none}
 .splash-glow{position:absolute;top:50%;left:50%;width:250px;height:250px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(245,158,11,.3) 0%,transparent 65%);animation:glowPulse 3s ease-in-out infinite;pointer-events:none}
 @keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}}
 .splash-logo{position:relative;width:220px;height:220px;border-radius:0;background:transparent;padding:0;opacity:0;animation:logoIn 1.4s cubic-bezier(.34,1.56,.64,1) .2s forwards;filter:drop-shadow(0 0 30px rgba(245,158,11,.45)) drop-shadow(0 20px 40px rgba(0,0,0,.5))}
-.splash-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:32px}
+.splash-logo img{width:100%;height:100%;object-fit:contain;display:block}
 @keyframes logoIn{0%{opacity:0;transform:scale(.6) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 .splash-title{position:relative;margin-top:32px;font-size:34px;font-weight:900;color:#fcd34d;letter-spacing:-1.5px;text-shadow:0 0 24px rgba(251,191,36,.75),0 3px 10px rgba(0,0,0,.85);opacity:0;animation:titleIn 1s ease .9s forwards}
 @keyframes titleIn{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
@@ -245,10 +243,9 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
 </head>
 <body>
 
-<!-- Splash -->
 <div id="splashOverlay">
   <div class="splash-glow"></div>
-  <div class="splash-logo"><img src="icon2.png" alt="همراه قضا"></div>
+  <div class="splash-logo"><img src="icon2.png" alt="همراه قضا" onerror="this.src='icon.png'"></div>
   <div class="splash-title">همراه قضا</div>
   <div class="splash-tagline">همراهی در مسیر آرامش</div>
   <div class="splash-divider"></div>
@@ -341,7 +338,7 @@ label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-top:
     <p style="color:var(--text);margin-bottom:12px">ما باور داریم که گذشته، عدد نیست؛ مسیر است. و هر کسی، در هر نقطه‌ای از این مسیر ایستاده باشد، شایستهٔ همراهی است — نه سرزنش.</p>
     <p style="color:var(--text);margin-bottom:12px">برنامه هیچ‌گاه از طرف خود فتوا نمی‌دهد و در هر موضوع فقهی، شما را به سایت رسمی مرجع تقلیدتان ارجاع می‌دهد.</p>
     <div class="alert-info" style="margin-top:16px">📩 <b>نظر شما، مسیر ما را روشن می‌کند:</b><br>اگر ایده‌ای برای بهتر شدن برنامه داری یا جایی از آن اذیتت کرد، برای ما بنویس تا در نسخه‌های بعدی اعمال کنیم.</div>
-    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۱.۱ — ساخته شده برای آرامش شما ❤️</p>
+    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">نسخه ۱.۲ — ساخته شده برای آرامش شما ❤️</p>
   </div>
 </div>
 
@@ -669,7 +666,8 @@ function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add(
 function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
 function playSound(name){ try{ const a = new Audio(name + '.mp3'); a.volume = 0.6; a.play().catch(()=>{}); }catch(e){} }
 
-function openExternal(url){
+/* ============ FIX: openExternal in window ============ */
+window.openExternal = function(url){
   try{
     if(window.AndroidBridge && AndroidBridge.openExternalBrowser){
       AndroidBridge.openExternalBrowser(url);
@@ -679,7 +677,7 @@ function openExternal(url){
   }catch(e){
     try{ window.open(url, '_blank'); }catch(e2){}
   }
-}
+};
 
 window.showInfo = (title, html) => { $('#infoTitle').textContent = title; $('#infoContent').innerHTML = html; $('#infoModal').classList.add('show'); };
 window.closeInfo = () => $('#infoModal').classList.remove('show');
@@ -760,7 +758,6 @@ window.confirmModal = () => {
   if(modalSeq === seqBefore){ window.closeModal(); }
 };
 
-/* ============ STATE ============ */
 function freshState(){
   return {
     onboarded: false,
@@ -859,7 +856,6 @@ setInterval(() => {
   }
 }, 30000);
 
-/* ============ LOCKOUT + UNLOCK ============ */
 const LOCKOUT_DURATIONS = [
   30*1000, 60*1000, 2*60*1000, 3*60*1000, 5*60*1000,
   10*60*1000, 15*60*1000, 30*60*1000, 60*60*1000
@@ -1019,7 +1015,6 @@ function updateDrawerPin(){
 
 window.addEventListener('beforeunload', e => { if(!state.onboarded && obStep > 0) saveOb(); });
 
-/* ============ WELCOME + SALAWAT ============ */
 function showDailyWelcomeIfNeeded(){
   const todayKey = todayISO();
   if(state.lastWelcomeDate === todayKey) return;
@@ -1080,7 +1075,6 @@ function getDayGreeting(){
   return '🌌 سحر بخیر!';
 }
 
-/* ============ ONBOARDING ============ */
 function renderOnboard(){
   const step = obSteps[obStep];
   const c = $('#onboardContent');
@@ -1126,7 +1120,15 @@ function renderOnboard(){
     if(obData.knowsPrayers === true){ obStep++; saveOb(); renderOnboard(); return; }
     html += `<h2>با کمک این ویدیو محاسبه کن</h2>
       <div class="alert-warning">⚠️ برای تماشای ویدیو، اینترنت (داده همراه) گوشی شما باید روشن باشد.</div>
-      <div class="video-container"><iframe src="https://www.aparat.com/video/video/embed/videohash/zddx504/vt/frame" allowfullscreen></iframe></div>
+      <div class="video-container">
+        <iframe src="https://www.aparat.com/video/video/embed/videohash/zddx504/vt/frame"
+          allowfullscreen
+          webkitallowfullscreen
+          mozallowfullscreen
+          allow="autoplay; fullscreen; encrypted-media"
+          referrerpolicy="no-referrer-when-downgrade"
+          loading="eager"></iframe>
+      </div>
       <button class="btn primary" style="margin-top:20px" onclick="confirmVideos()">دیدم، ادامه</button>`;
   }
   else if(step === 'prayer_counts'){
@@ -1146,7 +1148,7 @@ function renderOnboard(){
       <button class="opt ${obData.goalType==='deadline'?'selected':''}" onclick="pick('goalType','deadline')"><span>تا تاریخ مشخصی تمام می‌شود</span></button>
       <button class="opt ${obData.goalType==='later'?'selected':''}" onclick="pick('goalType','later')"><span>فعلاً نمی‌دانم، بعداً تنظیم می‌کنم</span></button>`;
     if(obData.goalType === 'daily'){
-      html += `<label>روزی چند نماز؟<input type="text" inputmode="numeric" id="goalDailyInp" value="${obData.goalDaily}" placeholder="۵"></label>`;
+      html += `<label>روزی چند نماز؟<input type="text" inputmode="numeric" id="goalDailyInp" value="${obData.goalDaily}" placeholder="۵" oninput="updateGoalDailyPreview()"></label>`;
       html += `<div id="goalDailyPreview" style="margin-top:10px;font-size:13px;color:var(--primary);font-weight:700;line-height:1.8"></div>`;
     } else if(obData.goalType === 'deadline'){
       const t = getTodayShamsiParts();
@@ -1167,7 +1169,6 @@ function renderOnboard(){
       </div>`;
     }
     html += `<button class="btn primary" style="margin-top:24px" onclick="saveGoal()">ادامه</button>`;
-    setTimeout(updateGoalDailyPreview, 50);
   }
   else if(step === 'reminder'){
     html += `<h2>یادآور روزانه ${req}</h2><p>چه ساعتی یادت بیاورم؟</p>
@@ -1190,9 +1191,11 @@ function renderOnboard(){
       <button class="btn success" onclick="finishOnboard()" style="padding:18px;font-size:17px">شروع برنامه</button>`;
   }
   c.innerHTML = html;
+  window.scrollTo(0, 0);
+  setTimeout(updateGoalDailyPreview, 30);
 }
 
-function updateGoalDailyPreview(){
+window.updateGoalDailyPreview = function(){
   const preview = $('#goalDailyPreview');
   if(!preview) return;
   const daily = parseNum(($('#goalDailyInp')||{}).value, 0);
@@ -1205,7 +1208,7 @@ function updateGoalDailyPreview(){
   const finishParts = jdnToShamsiParts(todayJDN + daysToFinish);
   const finishDateStr = `${toFa(finishParts.d)} ${MONTHS[finishParts.m-1]} ${toFa(finishParts.y)}`;
   preview.innerHTML = `📅 طبق انتخاب <b>${fmt(daily)}</b> نماز در روز، شما تا <b>${finishDateStr}</b> نمازهای قضای خود را به اتمام می‌رسانید.`;
-}
+};
 
 window.updateDays = () => {
   const m = parseInt($('#goalMonth').value);
@@ -1776,10 +1779,10 @@ function renderGoalScreen(){
   }
   html += `<button class="btn primary" style="margin-top:24px" onclick="saveGoalFromSettings()">ذخیره هدف</button></div>`;
   c.innerHTML = html;
-  setTimeout(updateGoalDailyPreviewSettings, 50);
+  setTimeout(updateGoalDailyPreviewSettings, 30);
 }
 
-window.updateGoalDailyPreviewSettings = () => {
+window.updateGoalDailyPreviewSettings = function(){
   const preview = $('#goalDailyPreviewSettings');
   if(!preview) return;
   const daily = parseNum(($('#set_goalDaily')||{}).value, 0);
@@ -1825,14 +1828,13 @@ window.saveGoalFromSettings = () => {
     state.profile.goalMonth = String(m);
     state.profile.goalDay = String(d);
     state.profile.goalType = 'deadline';
-    // Check if under
-    setTimeout(checkDeadlineAlerts, 300);
   }
   state.profile.underNotified = false;
   state.profile.expiredNotified = false;
   save();
   toast('هدف با موفقیت ذخیره شد');
   showScreen('appScreen');
+  setTimeout(checkDeadlineAlerts, 400);
 };
 
 window.changeMarja = () => {
@@ -1858,7 +1860,6 @@ window.showMarjaList = () => {
 
 window.setMarja = (id) => { state.profile.marja = id; save(); renderSettings(); toast('مرجع تغییر کرد'); };
 
-/* ============ BACKUP with encryption ============ */
 function encryptBackup(dataObj, password){
   try{
     const json = JSON.stringify(dataObj);
@@ -1989,7 +1990,6 @@ function resetEverything(){
   toast('همه اطلاعات پاک شد');
 }
 
-/* ============ RULES ============ */
 function renderRules(){
   const marja = MARJAS.find(m => m.id === state.profile.marja);
   const isKhamenei = marja && marja.id === 'khamenei';
@@ -2020,7 +2020,6 @@ function renderRules(){
   </div>`;
 }
 
-/* ============ HISTORY ============ */
 let histYear = null;
 let histMonth = null;
 let histShowEmpty = false;
@@ -2223,7 +2222,6 @@ window.histPickerYearChange = (newY) => {
 
 window.histPickMonth = (m) => { histMonth = m; window.closeModal(); renderHistory(); };
 
-/* ============ ZEKR ============ */
 let zekrCounts = {};
 try { const s = localStorage.getItem('zekr_counts'); if(s) zekrCounts = JSON.parse(s); } catch(e){}
 
@@ -2332,7 +2330,6 @@ window.closeZekrCounter = () => {
   renderZekrScreen();
 };
 
-/* ============ INIT ============ */
 function init(){
   document.documentElement.setAttribute('data-theme', 'light');
   updateDrawerPin();
@@ -2372,7 +2369,6 @@ function init(){
   }
 }
 
-// Splash logic
 function showSplash(){
   const KEY_FIRST = 'hamrah_splash_shown_v1';
   let isFirst = false;
@@ -2382,12 +2378,11 @@ function showSplash(){
   } catch(e){}
   const overlay = document.getElementById('splashOverlay');
   if(!isFirst) overlay.classList.add('splash-simple');
-  const duration = isFirst ? 6500 : 3200;
+  const duration = isFirst ? 6500 : 3000;
   setTimeout(() => {
     overlay.classList.add('hide');
     setTimeout(() => {
       overlay.style.display = 'none';
-      // Now init app
       init();
     }, 500);
   }, duration);

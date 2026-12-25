@@ -1115,21 +1115,16 @@ function renderOnboard(){
       <button class="opt ${obData.knowsPrayers===true?'selected':''}" onclick="pick('knowsPrayers',true)"><span>بله، دقیق می‌دانم</span></button>
       <button class="opt ${obData.knowsPrayers===false?'selected':''}" onclick="pick('knowsPrayers',false)"><span>نمی‌دانم، راهنمایی‌ام کن</span></button>
       <button class="btn primary" onclick="nextOb()" ${obData.knowsPrayers===null?'disabled':''}>ادامه</button>`;
-  }
   else if(step === 'videos'){
-    if(obData.knowsPrayers === true){ obStep++; saveOb(); renderOnboard(); return; }
-    html += `<h2>با کمک این ویدیو محاسبه کن</h2>
-      <div class="alert-warning">⚠️ برای تماشای ویدیو، اینترنت (داده همراه) گوشی شما باید روشن باشد.</div>
-      <div class="video-container">
-        <iframe src="https://www.aparat.com/video/video/embed/videohash/zddx504/vt/frame"
-          allowfullscreen
-          webkitallowfullscreen
-          mozallowfullscreen
-          allow="autoplay; fullscreen; encrypted-media"
-          referrerpolicy="no-referrer-when-downgrade"
-          loading="eager"></iframe>
-      </div>
-      <button class="btn primary" style="margin-top:20px" onclick="confirmVideos()">دیدم، ادامه</button>`;
+  if(obData.knowsPrayers === true){ obStep++; saveOb(); renderOnboard(); return; }
+  html += `<h2>با کمک این ویدیو محاسبه کن</h2>
+    <div class="alert-warning">⚠️ برای تماشای ویدیو، اینترنت (داده همراه) گوشی شما باید روشن باشد.</div>
+    <div class="video-container" id="videoContainer"></div>
+    <div id="videoFallback" style="margin-top:16px;text-align:center;">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">اگر ویدیو نمایش داده نشد، از دکمهٔ زیر استفاده کن:</p>
+      <button class="btn primary" onclick="openVideoInBrowser()">🌐 تماشای ویدیو در مرورگر</button>
+    </div>
+    <button class="btn primary" style="margin-top:20px" onclick="confirmVideos()">دیدم، ادامه</button>`;
   }
   else if(step === 'prayer_counts'){
     html += `<h2>تعداد نمازهای قضا ${req}</h2><p>تعداد هر نماز را وارد کنید (حداکثر مجاز ۱۸,۰۰۰).</p>`;
@@ -1190,10 +1185,24 @@ function renderOnboard(){
       <p>اگر مطمئن هستید، دکمه شروع را بزنید.</p>
       <button class="btn success" onclick="finishOnboard()" style="padding:18px;font-size:17px">شروع برنامه</button>`;
   }
-  c.innerHTML = html;
+    c.innerHTML = html;
   window.scrollTo(0, 0);
   setTimeout(updateGoalDailyPreview, 30);
-}
+  if(obStep === 5 && obData.knowsPrayers !== true){
+    setTimeout(function(){
+      const vc = document.getElementById('videoContainer');
+      if(vc){
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.aparat.com/video/video/embed/videohash/zddx504/vt/frame';
+        iframe.setAttribute('allowfullscreen', 'true');
+        iframe.setAttribute('webkitallowfullscreen', 'true');
+        iframe.setAttribute('mozallowfullscreen', 'true');
+        iframe.setAttribute('allow', 'autoplay; fullscreen; encrypted-media');
+        iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        vc.appendChild(iframe);
+      }
+    }, 100);
+  }
 
 window.updateGoalDailyPreview = function(){
   const preview = $('#goalDailyPreview');
@@ -2387,7 +2396,10 @@ function showSplash(){
     }, 500);
   }, duration);
 }
-
+window.openVideoInBrowser = function(){
+  const url = 'https://www.aparat.com/video/video/embed/videohash/zddx504/vt/frame';
+  openExternal(url);
+};
 showSplash();
 
 })();

@@ -110,8 +110,8 @@ jobs:
                   applicationId "ir.hamrahnoor.qada"
                   minSdk 24
                   targetSdk 34
-                  versionCode 3
-                  versionName "1.2"
+                  versionCode 4
+                  versionName "1.3"
               }
               signingConfigs {
                   release {
@@ -316,9 +316,6 @@ jobs:
                   s.setSupportMultipleWindows(true);
                   s.setAllowFileAccessFromFileURLs(true);
                   s.setAllowUniversalAccessFromFileURLs(true);
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                      s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
-                  }
 
                   webView.addJavascriptInterface(new Object() {
                       @JavascriptInterface
